@@ -10,8 +10,8 @@
 {
   "imports": {
     "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2",
-    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    "three": "./assets/vendor/three/build/three.module.js",
+    "three/addons/": "./assets/vendor/three/examples/jsm/"
   }
 }
 </script>
@@ -54,6 +54,15 @@
         <span>Repository</span>
         <select id="model-select"></select>
       </label>
+      <label class="lab-field">
+        <span>Or paste a repository</span>
+        <input id="model-input" type="text" spellcheck="false" autocomplete="off"
+               placeholder="https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct">
+      </label>
+      <p class="lab-hint">
+        Any ONNX export can be measured: a model id (<code>owner/name</code>), the URL
+        of the model page, or a mirror of the hub. The field above wins over the list.
+      </p>
       <label class="lab-field">
         <span>Quantisation</span>
         <select id="dtype-select">

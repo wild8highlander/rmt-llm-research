@@ -16,7 +16,7 @@
  * @module worker
  */
 
-import { loadTransformers, normaliseProgress, runMeasurement } from './engine.mjs';
+import { loadTransformers, normaliseProgress, runMeasurement, setRemoteHost } from './engine.mjs';
 
 /** @type {object|null} The transformers.js namespace. */
 let transformers = null;
@@ -73,7 +73,7 @@ self.onmessage = async (event) => {
  * @returns {Promise<void>} Resolves when the model is ready.
  */
 async function loadModel(message) {
-    const { id, modelId, dtype, device, key } = message;
+    const { id, modelId, dtype, device, key, host } = message;
     const progress = (ratio, info) => {
         const normalised = normaliseProgress(ratio, info);
         post({ id, type: 'progress', ratio: normalised.ratio, info: normalised.info });
@@ -82,6 +82,7 @@ async function loadModel(message) {
     if (!transformers) {
         transformers = await loadTransformers(progress);
     }
+    setRemoteHost(host);
 
     if (!models.has(key)) {
         const { AutoTokenizer, AutoModelForCausalLM } = transformers;

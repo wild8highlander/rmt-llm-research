@@ -20,6 +20,7 @@
  */
 
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -124,7 +125,21 @@ export function createStudio(renderer, scene) {
     renderer.toneMappingExposure = 1.08;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+
+    // An image-based light: the room the scene is staged in, convolved
+    // into an environment map. Metals and glass get their reflections from
+    // here, which is what separates a render from a set of coloured
+    // primitives.
+    if (renderer && typeof THREE.PMREMGenerator === 'function') {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const room = new RoomEnvironment();
+        const environment = pmrem.fromScene(room, 0.04);
+        scene.environment = environment.texture;
+        scene.environmentIntensity = 0.35;
+        room.dispose?.();
+        pmrem.dispose();
+    }
 
     const hemi = new THREE.HemisphereLight(0x1d3a52, 0x070a0f, 0.55);
     scene.add(hemi);
@@ -133,7 +148,7 @@ export function createStudio(renderer, scene) {
     const key = new THREE.DirectionalLight(0xffd9a8, 2.4);
     key.position.set(4.5, 6.5, 3.2);
     key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.mapSize.set(2048, 2048);
     key.shadow.camera.near = 1;
     key.shadow.camera.far = 24;
     key.shadow.camera.left = -5;

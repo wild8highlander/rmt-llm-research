@@ -98,6 +98,73 @@ function fillModels() {
 }
 
 /**
+ * Parse a repository reference into a model id and an optional host.
+ *
+ * Accepts a bare model id (`gpt2`, `org/name`), a repository URL
+ * (`https://huggingface.co/org/name`), a deep link
+ * (`https://huggingface.co/org/name/tree/main`) and any mirror of the hub —
+ * the mirror host is honoured, the model id is read from the path.
+ *
+ * @param {string} value What the user typed.
+ * @returns {{modelId: string, host: string|null}|null} Parsed reference, or
+ *   null when the text is not a repository at all.
+ */
+export function parseRepository(value) {
+    const text = String(value || '').trim();
+    if (!text) return null;
+
+    if (/^https?:\/\//i.test(text)) {
+        let url;
+        try {
+            url = new URL(text);
+        } catch (error) {
+            return null;
+        }
+        const parts = url.pathname.split('/').filter(Boolean);
+        const stop = parts.findIndex((part) =>
+            ['tree', 'blob', 'resolve', 'commit', 'releases'].includes(part));
+        // A deep link carries the repository before the marker; a plain link
+        // carries it in the first two segments.
+        const repo = stop >= 0 ? parts.slice(0, stop) : parts.slice(0, 2);
+        if (repo.length === 0) return null;
+        const modelId = repo.length === 1 ? repo[0] : `${repo[0]}/${repo[1]}`;
+        const hub = url.hostname === 'huggingface.co' || url.hostname === 'hf.co';
+        return { modelId, host: hub ? null : url.origin };
+    }
+
+    const parts = text.split('/').filter(Boolean);
+    if (parts.length === 1) return { modelId: parts[0], host: null };
+    if (parts.length >= 2) return { modelId: `${parts[0]}/${parts[1]}`, host: null };
+    return null;
+}
+
+/**
+ * Explain a failed download in the terms of the repository that failed.
+ *
+ * @param {Error} error The error thrown by the runtime.
+ * @param {string} modelId The repository that was asked for.
+ * @returns {string} A sentence the visitor can act on.
+ */
+function explainLoadFailure(error, modelId) {
+    const message = String((error && error.message) || error);
+    if (/onnx|model\.onnx|Unable to load/i.test(message)) {
+        const mirror = modelId.includes('/') ? `onnx-community/${modelId.split('/')[1]}` : `onnx-community/${modelId}`;
+        return (
+            `The repository ${modelId} has no ONNX export. ` +
+            `The laboratory measures ONNX graphs — try ${mirror} or another ` +
+            `onnx-community mirror of the same model.`
+        );
+    }
+    if (/404|not found|404 Not Found/i.test(message)) {
+        return `The repository ${modelId} was not found. Check the name, or paste the full URL of the model page.`;
+    }
+    if (/Failed to fetch|NetworkError|ERR_/i.test(message)) {
+        return `The weights could not be fetched: the repository host is unreachable from this browser.`;
+    }
+    return message;
+}
+
+/**
  * Fill the preset buttons with the repository scenarios.
  *
  * @returns {void}
@@ -262,7 +329,17 @@ function renderSummary() {
  * @returns {Promise<void>} Resolves when the measurement is finished.
  */
 async function run() {
-    const modelId = el('model-select').value;
+    const typed = el('model-input').value.trim();
+    const parsed = parseRepository(typed);
+    if (typed && !parsed) {
+        setStatus(
+            'That is not a repository: paste a model id (owner/name) or the URL of the model page.',
+            'error',
+        );
+        return;
+    }
+    const modelId = parsed ? parsed.modelId : el('model-select').value;
+    const host = parsed ? parsed.host : null;
     const dtype = el('dtype-select').value;
     const device = el('device-select').value;
     const prompt = el('prompt-input').value.trim();
@@ -279,7 +356,7 @@ async function run() {
 
     try {
         const bundle = await state.engine.load(
-            { modelId, dtype, device },
+            { modelId, dtype, device, host },
             (ratio, info) => {
                 if (!info) return;
                 if (info.status === 'progress' && info.total) {
@@ -331,7 +408,7 @@ async function run() {
         );
     } catch (error) {
         console.error(error);
-        setStatus(`Measurement failed: ${error.message}`, 'error');
+        setStatus(explainLoadFailure(error, modelId), 'error');
     } finally {
         if (state.ticker) clearInterval(state.ticker);
         state.ticker = null;
@@ -360,6 +437,17 @@ async function init() {
     bindSlider('segments', (v) => String(v));
 
     el('model-select').addEventListener('change', fillModels);
+    el('model-input').addEventListener('change', () => {
+        const parsed = parseRepository(el('model-input').value);
+        const note = el('model-note');
+        if (!parsed) {
+            note.textContent = '';
+            return;
+        }
+        note.textContent = parsed.host
+            ? `will be measured from ${parsed.modelId} via ${parsed.host}`
+            : `will be measured from ${parsed.modelId}`;
+    });
     el('run-btn').addEventListener('click', run);
     el('stop-btn').addEventListener('click', () => {
         state.abort?.abort();

@@ -47,6 +47,19 @@ Marchenko-Pastur bulk, the BBP transition and Tracy-Widom.
 
 <div class="home-card" markdown>
 
+### Field guide
+
+How to read what the laboratory prints: the Marchenko-Pastur bulk, the BBP
+outlier, the Tracy-Widom fluctuation, the spectral entropy and the
+Kolmogorov-Smirnov distance — with the thresholds that separate noise from
+a phase transition.
+
+[Read the guide ->](lab/field-guide.md)
+
+</div>
+
+<div class="home-card" markdown>
+
 ### Theoretical core
 
 Pure-Python implementations of every RMT formula — Marchenko-Pastur, BBP,

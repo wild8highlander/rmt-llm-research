@@ -6,6 +6,8 @@ lab/dist/
 
 # --- Node ---
 node_modules/
+dist/
+*.js.map
 
 # --- Python build and test artefacts ---
 __pycache__/

@@ -73,9 +73,9 @@ theme:
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
-  font:
-    text: Instrument Sans
-    code: JetBrains Mono
+  # The theme's font feature is off: the brand faces are self-hosted in
+  # stylesheets/fonts.css, so the site never asks Google Fonts for a byte.
+  font: false
   icon:
     logo: material/atom-variant
     repo: fontawesome/brands/github
@@ -179,6 +179,7 @@ extra_javascript:
 
 # ─── Extra CSS for fine-tuning ───────────────────────────────────────────────
 extra_css:
+  - stylesheets/fonts.css
   - stylesheets/extra.css
 
 # ─── Extra: version, social, analytics ───────────────────────────────────────
@@ -203,6 +204,7 @@ nav:
       - Overview: lab/index.md
       - Spectral bench: lab/live-bench.md
       - What is measured: lab/methodology.md
+      - Field guide: lab/field-guide.md
       - Presets: lab/presets.md
       - Verification: lab/verification.md
   - Neural Laboratory:

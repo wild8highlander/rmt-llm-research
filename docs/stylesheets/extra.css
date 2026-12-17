@@ -1,21 +1,14 @@
 /* ==========================================================================
    Black Aurora — the documentation skin.
 
-   The whole site shares one system with the laboratory: the same inks
-   (bg #07090d, ink #e8eef6, cyan #00d4ff, amber #ffb020, violet #b026ff),
-   the same faces (Instrument Sans / Instrument Serif / JetBrains Mono) and
-   the same dark aurora ground. The light scheme is a paper variant of the
-   same palette.
-   ========================================================================== */
-
-/* ==========================================================================
-   Black Aurora — the documentation skin.
-
    One system for the whole site: the same inks as the laboratory
    (bg #07090d, ink #e8eef6, cyan #00d4ff, amber #ffb020, violet #b026ff),
    the same faces (Instrument Sans / Instrument Serif / JetBrains Mono).
    The dark scheme is the brand default; the light scheme is a warm paper
    variant of the same palette.
+
+   The three faces are self-hosted (stylesheets/fonts.css), so the site asks
+   no third-party host for a single byte of typography.
    ========================================================================== */
 
 :root {
@@ -36,6 +29,10 @@
   --aurora-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --aurora-sans: "Instrument Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --aurora-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  /* Material reads these two variables; the theme's own font feature is off
+     so that no Google Fonts request is ever made. */
+  --md-text-font: var(--aurora-sans);
+  --md-code-font: var(--aurora-mono);
 }
 
 /* ─── Dark scheme: the brand ────────────────────────────────────────────── */

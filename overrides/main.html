@@ -7,9 +7,6 @@
     social platforms.
     #}
 {% block extrahead %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="icon" type="image/png" href="{{ 'assets/favicon.png' | url }}">
   {# The hero canvases are mounted from here: a module in the head survives
      the instant navigation, an inline module in the content does not. #}
@@ -21,4 +18,16 @@
   <meta property="og:image" content="{{ config.site_url }}assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ config.site_url }}assets/og-image.png">
+{% endblock %}
+
+{# ─── Diagrams ──────────────────────────────────────────────────────────────
+    Mermaid ships with the repository: the theme only reaches for a CDN when
+    the global is missing, so the local copy is loaded on the pages that
+    actually carry a diagram — and on those pages only.
+    #}
+{% block scripts %}
+  {{ super() }}
+  {% if 'mermaid' in page.content %}
+  <script src="{{ 'javascripts/vendor/mermaid/mermaid.min.js' | url }}"></script>
+  {% endif %}
 {% endblock %}

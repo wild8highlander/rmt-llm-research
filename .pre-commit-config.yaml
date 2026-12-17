@@ -44,7 +44,11 @@ repos:
             laboratory/results/models/tiny_gpt_local\.npz|
             papers/.*\.pdf|
             docs/.*\.docx|
-            docs/site/demo/.*
+            docs/site/demo/.*|
+            # Vendored front-end libraries: three.js, MathJax and mermaid
+            # ship with the site so that it never calls a third-party host.
+            docs/lab/assets/vendor/.*|
+            docs/javascripts/vendor/.*
           )$
       - id: check-case-conflict
         name: Check for case-sensitive filename conflicts
@@ -248,6 +252,12 @@ repos:
             \.git/.*|
             .*\.lock|
             .*package-lock\.json|
+            .*/dist/.*|
+            .*\.js\.map|
+            # Vendored front-end libraries are minified; their identifiers are
+            # not prose and only produce false positives.
+            docs/lab/assets/vendor/.*|
+            docs/javascripts/vendor/.*|
             .*\.csv|
             .*\.jsonl|
             .*\.npz|

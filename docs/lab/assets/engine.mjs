@@ -29,6 +29,35 @@ export const TRANSFORMERS_VERSION = '4.3.2';
 export const TRANSFORMERS_URL =
     `https://cdn.jsdelivr.net/npm/@huggingface/transformers@${TRANSFORMERS_VERSION}`;
 
+/** Host the model repository is served from (null = the default). */
+let remoteHost = null;
+
+/**
+ * Point the model download at another repository host.
+ *
+ * The laboratory measures whatever the user points it at, so a mirror of the
+ * Hugging Face hub — `hf-mirror.com` and friends — works as well as the
+ * hub itself: the mirror keeps the layout of the hub.
+ *
+ * @param {string|null} host Origin of the mirror, or null for the default.
+ * @returns {void}
+ */
+export function setRemoteHost(host) {
+    remoteHost = host || null;
+}
+
+/**
+ * Apply the configured repository host to a transformers.js namespace.
+ *
+ * @param {object} lib The transformers.js namespace.
+ * @returns {void}
+ */
+function applyRemoteHost(lib) {
+    if (!remoteHost || !lib || !lib.env) return;
+    lib.env.remoteHost = remoteHost;
+    lib.env.remotePathTemplate = '{model}/resolve/{revision}/';
+}
+
 /**
  * Load transformers.js and configure it for browser use.
  *
@@ -39,6 +68,7 @@ export async function loadTransformers(onProgress) {
     const lib = await import(TRANSFORMERS_URL);
     lib.env.allowLocalModels = false;
     lib.env.useBrowserCache = true;
+    applyRemoteHost(lib);
     if (lib.env.backends?.onnx?.wasm) {
         lib.env.backends.onnx.wasm.numThreads = 1;
     }
@@ -566,18 +596,20 @@ export class LabEngine {
      * @param {function(number, object): void} [onProgress] Progress callback.
      * @returns {Promise<object>} A handle for the loaded model.
      */
-    async load({ modelId, dtype = 'q4f16', device = 'wasm' }, onProgress) {
-        const key = `${modelId}|${dtype}|${device}`;
-        const handle = { modelId, dtype, device, key };
+    async load({ modelId, dtype = 'q4f16', device = 'wasm', host = null }, onProgress) {
+        setRemoteHost(host);
+        const key = `${modelId}|${dtype}|${device}|${host || ''}`;
+        const handle = { modelId, dtype, device, host, key };
         if (this.inline) {
             if (!this.transformers) this.transformers = await loadTransformers(onProgress);
+            applyRemoteHost(this.transformers);
             if (!this.models.has(key)) {
                 this.models.set(key, await loadInline({ modelId, dtype, device }, this.transformers, onProgress));
             }
             return handle;
         }
         try {
-            await this.request('load', { modelId, dtype, device, key }, onProgress);
+            await this.request('load', { modelId, dtype, device, key, host }, onProgress);
             return handle;
         } catch (error) {
             // The worker cannot be used: fall back to the main thread.
@@ -587,6 +619,7 @@ export class LabEngine {
             this.worker = null;
             this.failAll('worker failed');
             if (!this.transformers) this.transformers = await loadTransformers(onProgress);
+            applyRemoteHost(this.transformers);
             if (!this.models.has(key)) {
                 this.models.set(key, await loadInline({ modelId, dtype, device }, this.transformers, onProgress));
             }

@@ -89,7 +89,7 @@ export class LabScene {
         this.analytics = null;
         this.reducedMotion = prefersReducedMotion();
         this.postEnabled = true;
-        this.clock = new THREE.Clock();
+        this.clock = new THREE.Timer();
         this.autoRotate = !this.reducedMotion;
 
         this.renderer = new THREE.WebGLRenderer({
@@ -588,8 +588,9 @@ export class LabScene {
     animate() {
         this._frame = requestAnimationFrame(() => this.animate());
         if (!this.visible || (typeof document !== 'undefined' && document.hidden)) return;
+        this.clock.update();
         const delta = Math.min(this.clock.getDelta(), 0.05);
-        const elapsed = this.clock.elapsedTime;
+        const elapsed = this.clock.getElapsed();
 
         this.controls.update();
         if (this.autoRotate && !this.controls.enabled === false) {
