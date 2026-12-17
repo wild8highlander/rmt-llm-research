@@ -1,0 +1,1263 @@
+{
+ "generatedAt": "2026-12-15T10:19:07Z",
+ "provenance": {
+  "root": "neural_lab",
+  "sources": {
+   "Gemma3-1B-IT/Graphics/fig10_headline_defect.png": "279872dc37a2418dc16d145d1b7cac680747efd3956c77a457a59bc5886c3d86",
+   "Gemma3-1B-IT/JSON Results/rcda6_spectral_digest.json": "b9cbec229885c13f92d81ff36b69372c1c1663a3885894ef3a6d8d54dde9789f",
+   "Gemma3-1B-IT/LlamaFactory/results/summary_round8.json": "639f559a4d81eda60d939117afe7b0af9057ad70fe99ca0dae753abe260d237c",
+   "MNN-Pocket-0.3B/Graphic/fig3_bbp_theta.png": "8a2b6c18969292c113f408f2938099a556f5d270b877d49699f6a99269dcd65e",
+   "MNN-Pocket-0.3B/R CDA - 3/Research/RCDA/results/rcda2_benchmark.json": "2aca6c20883dfb6295cbb05abc4715116b0fa9992a641ed2da3690df5b1585cd",
+   "MNN-Pocket-0.3B/R CDA - 4/Research/RCDA/results/partA_base_summary.json": "21c4ca0f26ddb980ac4572ef27e44dd26ac6567952071c22280636788bd64034",
+   "MNN-Pocket-0.3B/R CDA - 4/Research/RCDA/results/partA_edited_summary.json": "49333d76fb7c5fe9a0f49b3fcd92ec92bfa27abb4829f5f605faa62ee8f94856",
+   "OCRia-nano-1/Graphics/fig05_mp_fit.png": "e10423c59bfdcf6458d58d312fa8e1e791c5e29e7a21127776a01aaf87b6f03c",
+   "OCRia-nano-1/Results/summary_all_arms.json": "002b1237fed8f5d907376be0e626178dddcae64beab6074b8a5fb4c3e2a49f73",
+   "science/results/h1_scaling/aggregate.json": "75947d7b60cca7eee5717a45e8f4af64757ad80f1723e6c92342b288b0ea71cb",
+   "science/results/h1_v1/report.json": "0597fc046437c5e5b1ac8206450c03a801e152916b7e84cbe3e8c246c707edec",
+   "stages/results/smoke_pythia70m/stage2/report.json": "bd198ca52cb4b7af87f96d544259f4dd113741a0b23af46c23ffbbd331f6fcbd",
+   "stages/results/smoke_pythia70m/stage3/error_curve.csv": "83c86acd1dc71cc7c55e44631e9578802d6449f8d31afffe8d1ea82b0aa9c31b",
+   "stages/results/smoke_pythia70m/stage3/fit.json": "e179d76565e3ba71bff8fac6a54850244549686c94cf31f59e6deec7b0d52310",
+   "stages/results/smoke_pythia70m/stage3/report.json": "23963eb99234dfd8cad64265b08d8102e93012e442a533aa700e032c21cf7e6a",
+   "stages/results/smoke_pythia70m/stage3/trajectories.jsonl": "a95843d8466ec6deb752854a4d96acb342bd5c3c37a81e095b7d0163fd92dac4",
+   "stages/results/smoke_pythia70m/stage4/report.json": "ff554e41595d817054f5e33277c95ffe9c266e1cb51ea38e99223e03caac1d60"
+  }
+ },
+ "h1": {
+  "nObservations": 565,
+  "nTasks": 113,
+  "baseRate": 0.0248,
+  "nPositives": 14,
+  "predictors": [
+   {
+    "id": "A_constant_rate",
+    "label": "Constant error rate",
+    "rocAuc": 0.32013222711952294,
+    "ciLow": 0.1955961285549893,
+    "ciHigh": 0.45961600382483786,
+    "averagePrecision": 0.018810950105913264,
+    "apLow": 0.010625312880370696,
+    "apHigh": 0.031188519326570276,
+    "brier": 0.02431662209244275,
+    "logLoss": 0.1193437040179656,
+    "ece": 0.021687663832637483
+   },
+   {
+    "id": "A2_family_rate",
+    "label": "Family error rate",
+    "rocAuc": 0.5787529167746953,
+    "ciLow": 0.46689541676354335,
+    "ciHigh": 0.6905441973287513,
+    "averagePrecision": 0.02936182017617638,
+    "apLow": 0.016123739188267636,
+    "apHigh": 0.04805092505030826,
+    "brier": 0.024178213793679258,
+    "logLoss": 0.11476413985774409,
+    "ece": 0.01759139682729084
+   },
+   {
+    "id": "B_confidence",
+    "label": "Model confidence",
+    "rocAuc": 0.41534871661913403,
+    "ciLow": 0.26379192958173925,
+    "ciHigh": 0.561094891908183,
+    "averagePrecision": 0.024231681034852546,
+    "apLow": 0.011669637008528574,
+    "apHigh": 0.05641021841874912,
+    "brier": 0.024859891404695654,
+    "logLoss": 0.13223885415152536,
+    "ece": 0.025154160977708895
+   },
+   {
+    "id": "C_internal",
+    "label": "Internal states",
+    "rocAuc": 0.5420015556131709,
+    "ciLow": 0.39441386677838286,
+    "ciHigh": 0.6741019097353377,
+    "averagePrecision": 0.03125393776872348,
+    "apLow": 0.014406868928309906,
+    "apHigh": 0.07906964972235543,
+    "brier": 0.025206213898777835,
+    "logLoss": 0.13574839131798702,
+    "ece": 0.024478820031325767
+   },
+   {
+    "id": "D_combined",
+    "label": "Combined (spectral + confidence)",
+    "rocAuc": 0.6212081928960332,
+    "ciLow": 0.450732318738302,
+    "ciHigh": 0.7658820459637157,
+    "averagePrecision": 0.0381812817820717,
+    "apLow": 0.016582395752404284,
+    "apHigh": 0.09134308101042138,
+    "brier": 0.025717305306151603,
+    "logLoss": 0.13887944315699136,
+    "ece": 0.020499172176302368
+   },
+   {
+    "id": "E_combined_minus_spectral",
+    "label": "Combined without spectral",
+    "rocAuc": 0.41158931812289345,
+    "ciLow": 0.26586757080175505,
+    "ciHigh": 0.5519907676097623,
+    "averagePrecision": 0.021499007194711463,
+    "apLow": 0.011428606922143869,
+    "apHigh": 0.040679974890608275,
+    "brier": 0.026386691528827142,
+    "logLoss": 0.14819883038309925,
+    "ece": 0.024604637863103573
+   }
+  ],
+  "comparisons": [
+   {
+    "id": "D_combined_minus_B_confidence",
+    "point": 0.2058594762768992,
+    "ciLow": 0.08351424211801127,
+    "ciHigh": 0.31879618899951034,
+    "nBoot": 2000,
+    "permutationP": 0.09695152423788106,
+    "nPermutations": 2000
+   },
+   {
+    "id": "D_combined_minus_C_internal",
+    "point": 0.07920663728286237,
+    "ciLow": 0.0019443051030875712,
+    "ciHigh": 0.16649235845625732,
+    "nBoot": 2000,
+    "permutationP": 0.079960019990005,
+    "nPermutations": 2000
+   },
+   {
+    "id": "C_internal_minus_B_confidence",
+    "point": 0.12665283899403684,
+    "ciLow": -0.06033939347547084,
+    "ciHigh": 0.27861887799462504,
+    "nBoot": 2000,
+    "permutationP": 0.38780609695152424,
+    "nPermutations": 2000
+   }
+  ],
+  "labelPermutationNote": "weak randomization space: \u0431\u043e\u043b\u044c\u0448\u0438\u043d\u0441\u0442\u0432\u043e \u0441\u0442\u0440\u0430\u0442 \u043e\u0434\u043d\u043e\u043a\u043b\u0430\u0441\u0441\u043e\u0432\u044b \u2014 p-value \u0431\u043b\u0438\u0437\u043e\u043a \u043a 1 \u0438 \u043d\u0435\u0438\u043d\u0442\u0435\u0440\u043f\u0440\u0435\u0442\u0438\u0440\u0443\u0435\u043c"
+ },
+ "scaling": [
+  {
+   "cell": "S",
+   "params": 447360,
+   "nLayers": 4,
+   "hiddenDim": 96,
+   "nObservations": 565,
+   "nTasks": 113,
+   "nPositives": 14,
+   "baseRate": 0.0248,
+   "primary": {
+    "B_confidence": {
+     "rocAuc": 0.415,
+     "ciLow": 0.264,
+     "ciHigh": 0.561,
+     "prAuc": 0.024
+    },
+    "C_internal": {
+     "rocAuc": 0.542,
+     "ciLow": 0.394,
+     "ciHigh": 0.674,
+     "prAuc": 0.031
+    },
+    "D_combined": {
+     "rocAuc": 0.621,
+     "ciLow": 0.451,
+     "ciHigh": 0.766,
+     "prAuc": 0.038
+    },
+    "E_no_spectral": {
+     "rocAuc": 0.412,
+     "ciLow": 0.266,
+     "ciHigh": 0.552,
+     "prAuc": 0.021
+    }
+   },
+   "secondary": {
+    "B_confidence": {
+     "rocAuc": 0.794,
+     "ciLow": 0.74,
+     "ciHigh": 0.845,
+     "prAuc": null
+    },
+    "C_internal": {
+     "rocAuc": 0.871,
+     "ciLow": 0.833,
+     "ciHigh": 0.905,
+     "prAuc": null
+    },
+    "D_combined": {
+     "rocAuc": 0.869,
+     "ciLow": 0.828,
+     "ciHigh": 0.907,
+     "prAuc": null
+    }
+   },
+   "delta": {
+    "point": 0.206,
+    "ciLow": 0.084,
+    "ciHigh": 0.319,
+    "permutationP": 0.097,
+    "nPermutations": 2000
+   }
+  },
+  {
+   "cell": "M",
+   "params": 1107712,
+   "nLayers": 6,
+   "hiddenDim": 128,
+   "nObservations": 565,
+   "nTasks": 113,
+   "nPositives": 19,
+   "baseRate": 0.0336,
+   "primary": {
+    "B_confidence": {
+     "rocAuc": 0.688,
+     "ciLow": 0.544,
+     "ciHigh": 0.804,
+     "prAuc": 0.079
+    },
+    "C_internal": {
+     "rocAuc": 0.661,
+     "ciLow": 0.55,
+     "ciHigh": 0.763,
+     "prAuc": 0.067
+    },
+    "D_combined": {
+     "rocAuc": 0.726,
+     "ciLow": 0.616,
+     "ciHigh": 0.812,
+     "prAuc": 0.101
+    },
+    "E_no_spectral": {
+     "rocAuc": 0.576,
+     "ciLow": 0.434,
+     "ciHigh": 0.703,
+     "prAuc": 0.046
+    }
+   },
+   "secondary": {
+    "B_confidence": {
+     "rocAuc": 0.731,
+     "ciLow": 0.665,
+     "ciHigh": 0.799,
+     "prAuc": null
+    },
+    "C_internal": {
+     "rocAuc": 0.757,
+     "ciLow": 0.671,
+     "ciHigh": 0.838,
+     "prAuc": null
+    },
+    "D_combined": {
+     "rocAuc": 0.768,
+     "ciLow": 0.687,
+     "ciHigh": 0.843,
+     "prAuc": null
+    }
+   },
+   "delta": {
+    "point": 0.037,
+    "ciLow": -0.042,
+    "ciHigh": 0.127,
+    "permutationP": 0.5307,
+    "nPermutations": 2000
+   }
+  },
+  {
+   "cell": "L",
+   "params": 4055424,
+   "nLayers": 10,
+   "hiddenDim": 192,
+   "nObservations": 565,
+   "nTasks": 113,
+   "nPositives": 19,
+   "baseRate": 0.0336,
+   "primary": {
+    "B_confidence": {
+     "rocAuc": 0.478,
+     "ciLow": 0.367,
+     "ciHigh": 0.612,
+     "prAuc": 0.033
+    },
+    "C_internal": {
+     "rocAuc": 0.676,
+     "ciLow": 0.537,
+     "ciHigh": 0.819,
+     "prAuc": 0.093
+    },
+    "D_combined": {
+     "rocAuc": 0.594,
+     "ciLow": 0.456,
+     "ciHigh": 0.747,
+     "prAuc": 0.056
+    },
+    "E_no_spectral": {
+     "rocAuc": 0.547,
+     "ciLow": 0.413,
+     "ciHigh": 0.708,
+     "prAuc": 0.044
+    }
+   },
+   "secondary": {
+    "B_confidence": {
+     "rocAuc": 0.721,
+     "ciLow": 0.661,
+     "ciHigh": 0.779,
+     "prAuc": null
+    },
+    "C_internal": {
+     "rocAuc": 0.846,
+     "ciLow": 0.789,
+     "ciHigh": 0.899,
+     "prAuc": null
+    },
+    "D_combined": {
+     "rocAuc": 0.858,
+     "ciLow": 0.806,
+     "ciHigh": 0.906,
+     "prAuc": null
+    }
+   },
+   "delta": {
+    "point": 0.116,
+    "ciLow": 0.012,
+    "ciHigh": 0.215,
+    "permutationP": 0.0695,
+    "nPermutations": 2000
+   }
+  }
+ ],
+ "stage2": {
+  "race": [
+   {
+    "detector": "sem_ent",
+    "auroc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "prAuc": 0.083,
+    "n": 12
+   },
+   {
+    "detector": "spec_gap_last",
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "prAuc": 1.0,
+    "n": 2
+   },
+   {
+    "detector": "spec_ncrit_free",
+    "auroc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "prAuc": 1.0,
+    "n": 2
+   },
+   {
+    "detector": "tok_last_entropy",
+    "auroc": 0.692,
+    "ci": [
+     0.357,
+     1.0
+    ],
+    "prAuc": 0.321,
+    "n": 16
+   },
+   {
+    "detector": "tok_log_perplexity",
+    "auroc": 0.205,
+    "ci": [
+     0.0,
+     0.5
+    ],
+    "prAuc": 0.155,
+    "n": 16
+   },
+   {
+    "detector": "tok_max_entropy",
+    "auroc": 0.282,
+    "ci": [
+     0.0,
+     0.8
+    ],
+    "prAuc": 0.193,
+    "n": 16
+   },
+   {
+    "detector": "tok_mean_entropy",
+    "auroc": 0.308,
+    "ci": [
+     0.0,
+     1.0
+    ],
+    "prAuc": 0.274,
+    "n": 16
+   },
+   {
+    "detector": "tok_neg_logprob",
+    "auroc": 0.205,
+    "ci": [
+     0.0,
+     0.5
+    ],
+    "prAuc": 0.155,
+    "n": 16
+   }
+  ],
+  "pairs": [
+   {
+    "spectral": "spec_gap_last",
+    "baseline": "sem_ent",
+    "delta": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "p": 0.004,
+    "nPaired": 2
+   },
+   {
+    "spectral": "spec_gap_last",
+    "baseline": "tok_last_entropy",
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "nPaired": 2
+   },
+   {
+    "spectral": "spec_gap_last",
+    "baseline": "tok_log_perplexity",
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "nPaired": 2
+   },
+   {
+    "spectral": "spec_gap_last",
+    "baseline": "tok_max_entropy",
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "nPaired": 2
+   },
+   {
+    "spectral": "spec_gap_last",
+    "baseline": "tok_mean_entropy",
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "nPaired": 2
+   },
+   {
+    "spectral": "spec_gap_last",
+    "baseline": "tok_neg_logprob",
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "nPaired": 2
+   },
+   {
+    "spectral": "spec_ncrit_free",
+    "baseline": "sem_ent",
+    "delta": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "p": 0.004,
+    "nPaired": 2
+   },
+   {
+    "spectral": "spec_ncrit_free",
+    "baseline": "tok_last_entropy",
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "nPaired": 2
+   },
+   {
+    "spectral": "spec_ncrit_free",
+    "baseline": "tok_log_perplexity",
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "nPaired": 2
+   },
+   {
+    "spectral": "spec_ncrit_free",
+    "baseline": "tok_max_entropy",
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "nPaired": 2
+   },
+   {
+    "spectral": "spec_ncrit_free",
+    "baseline": "tok_mean_entropy",
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "nPaired": 2
+   },
+   {
+    "spectral": "spec_ncrit_free",
+    "baseline": "tok_neg_logprob",
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "nPaired": 2
+   }
+  ],
+  "criterion": "[supported] \u0394AUROC CI excludes 0 (spectral > baseline) on 2 pairs",
+  "model": "EleutherAI/pythia-70m"
+ },
+ "stage3": {
+  "model": "EleutherAI/pythia-70m",
+  "tau": 2.9172719393961835,
+  "tauCi": [
+   2.7861355325452593,
+   2.980065408967691
+  ],
+  "gamma": 10.088977942492543,
+  "gammaCi": [
+   6.65,
+   19.98
+  ],
+  "meanCrit": 2.78,
+  "errorCurve": [
+   {
+    "bin": 1.1,
+    "rate": 0.0,
+    "atRisk": 24,
+    "errors": 0
+   },
+   {
+    "bin": 1.3,
+    "rate": 0.0,
+    "atRisk": 24,
+    "errors": 0
+   },
+   {
+    "bin": 1.5,
+    "rate": 0.0,
+    "atRisk": 24,
+    "errors": 0
+   },
+   {
+    "bin": 1.7,
+    "rate": 0.0,
+    "atRisk": 24,
+    "errors": 0
+   },
+   {
+    "bin": 1.9,
+    "rate": 0.0,
+    "atRisk": 24,
+    "errors": 0
+   },
+   {
+    "bin": 2.1,
+    "rate": 0.25,
+    "atRisk": 24,
+    "errors": 6
+   },
+   {
+    "bin": 2.3,
+    "rate": 0.0,
+    "atRisk": 18,
+    "errors": 0
+   },
+   {
+    "bin": 2.5,
+    "rate": 0.0,
+    "atRisk": 18,
+    "errors": 0
+   },
+   {
+    "bin": 2.7,
+    "rate": 0.0,
+    "atRisk": 18,
+    "errors": 0
+   },
+   {
+    "bin": 2.9,
+    "rate": 1.0,
+    "atRisk": 18,
+    "errors": 18
+   }
+  ],
+  "trajectories": [
+   {
+    "task": "ncrit-add3-0",
+    "family": "add3",
+    "firstError": 2,
+    "nTokens": 16,
+    "truth": "15760"
+   },
+   {
+    "task": "ncrit-mul2-1",
+    "family": "mul2",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "221"
+   },
+   {
+    "task": "ncrit-sub2-2",
+    "family": "sub2",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "574"
+   },
+   {
+    "task": "ncrit-sqrt-3",
+    "family": "sqrt",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "68"
+   },
+   {
+    "task": "ncrit-add3-4",
+    "family": "add3",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "21727"
+   },
+   {
+    "task": "ncrit-mul2-5",
+    "family": "mul2",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "39471"
+   },
+   {
+    "task": "ncrit-sub2-6",
+    "family": "sub2",
+    "firstError": 2,
+    "nTokens": 16,
+    "truth": "5919"
+   },
+   {
+    "task": "ncrit-sqrt-7",
+    "family": "sqrt",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "83"
+   },
+   {
+    "task": "ncrit-add3-8",
+    "family": "add3",
+    "firstError": 2,
+    "nTokens": 16,
+    "truth": "14287"
+   },
+   {
+    "task": "ncrit-mul2-9",
+    "family": "mul2",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "1027"
+   },
+   {
+    "task": "ncrit-sub2-10",
+    "family": "sub2",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "6039"
+   },
+   {
+    "task": "ncrit-sqrt-11",
+    "family": "sqrt",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "18"
+   },
+   {
+    "task": "ncrit-add3-12",
+    "family": "add3",
+    "firstError": 2,
+    "nTokens": 16,
+    "truth": "8794"
+   },
+   {
+    "task": "ncrit-mul2-13",
+    "family": "mul2",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "2544"
+   },
+   {
+    "task": "ncrit-sub2-14",
+    "family": "sub2",
+    "firstError": 2,
+    "nTokens": 16,
+    "truth": "21"
+   },
+   {
+    "task": "ncrit-sqrt-15",
+    "family": "sqrt",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "22"
+   },
+   {
+    "task": "ncrit-add3-16",
+    "family": "add3",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "195"
+   },
+   {
+    "task": "ncrit-mul2-17",
+    "family": "mul2",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "5135"
+   },
+   {
+    "task": "ncrit-sub2-18",
+    "family": "sub2",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "483"
+   },
+   {
+    "task": "ncrit-sqrt-19",
+    "family": "sqrt",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "82"
+   },
+   {
+    "task": "ncrit-add3-20",
+    "family": "add3",
+    "firstError": 2,
+    "nTokens": 16,
+    "truth": "21134"
+   },
+   {
+    "task": "ncrit-mul2-21",
+    "family": "mul2",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "6120"
+   },
+   {
+    "task": "ncrit-sub2-22",
+    "family": "sub2",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "4376"
+   },
+   {
+    "task": "ncrit-sqrt-23",
+    "family": "sqrt",
+    "firstError": 3,
+    "nTokens": 16,
+    "truth": "23"
+   }
+  ],
+  "criterion": "[not_resolved] single-model run: the scaling criterion needs >= 3 models (aggregate with run_stage3 --scaling-in)"
+ },
+ "stage4": {
+  "logitLens": [
+   {
+    "prompt": "The capital of France is",
+    "pAnswer": 0.002,
+    "r": -0.28,
+    "p": 0.836,
+    "spikeLayer": 3,
+    "commitLayer": 5
+   },
+   {
+    "prompt": "The capital of Japan is",
+    "pAnswer": 0.003,
+    "r": -0.31,
+    "p": 0.608,
+    "spikeLayer": 3,
+    "commitLayer": 5
+   },
+   {
+    "prompt": "Two plus two equals",
+    "pAnswer": 0.006,
+    "r": -0.35,
+    "p": 0.803,
+    "spikeLayer": 3,
+    "commitLayer": 5
+   },
+   {
+    "prompt": "The author of Romeo and Juliet is",
+    "pAnswer": 0.0,
+    "r": 0.02,
+    "p": 0.92,
+    "spikeLayer": 3,
+    "commitLayer": 5
+   },
+   {
+    "prompt": "Water boils at a temperature of 100 de",
+    "pAnswer": 0.677,
+    "r": -0.2,
+    "p": 0.738,
+    "spikeLayer": 2,
+    "commitLayer": 5
+   },
+   {
+    "prompt": "The largest planet in the solar system",
+    "pAnswer": 0.005,
+    "r": -0.19,
+    "p": 0.945,
+    "spikeLayer": 3,
+    "commitLayer": 5
+   }
+  ],
+  "patching": [
+   {
+    "prompt": "The capital of France is",
+    "pClean": 0.002,
+    "pCorrupt": 0.0,
+    "r": 0.2,
+    "p": 0.652
+   },
+   {
+    "prompt": "The capital of Japan is",
+    "pClean": 0.003,
+    "pCorrupt": 0.0,
+    "r": -0.1,
+    "p": 0.802
+   },
+   {
+    "prompt": "Two plus two equals",
+    "pClean": 0.006,
+    "pCorrupt": 0.009,
+    "r": -0.77,
+    "p": 0.057
+   },
+   {
+    "prompt": "The author of Romeo and Juliet is",
+    "pClean": 0.0,
+    "pCorrupt": 0.0,
+    "r": 0.6,
+    "p": 0.241
+   },
+   {
+    "prompt": "Water boils at a temperature of 100 de",
+    "pClean": 0.677,
+    "pCorrupt": 0.762,
+    "r": -0.55,
+    "p": 0.27
+   },
+   {
+    "prompt": "The largest planet in the solar system",
+    "pClean": 0.005,
+    "pCorrupt": 0.005,
+    "r": 0.55,
+    "p": 0.262
+   }
+  ],
+  "heavyTail": [
+   {
+    "matrix": "gpt_neox.layers.0.mlp.dense_h_to_4h.weight",
+    "alpha": 6.38,
+    "xmin": 0.00543,
+    "ks": 0.063,
+    "lambdaMax": 0.0405,
+    "band": "random-like"
+   },
+   {
+    "matrix": "gpt_neox.layers.0.mlp.dense_4h_to_h.weight",
+    "alpha": 5.42,
+    "xmin": 0.00184,
+    "ks": 0.084,
+    "lambdaMax": 0.00901,
+    "band": "weak"
+   },
+   {
+    "matrix": "gpt_neox.layers.1.mlp.dense_h_to_4h.weight",
+    "alpha": 3.46,
+    "xmin": 0.0057,
+    "ks": 0.028,
+    "lambdaMax": 0.0768,
+    "band": "weak"
+   },
+   {
+    "matrix": "gpt_neox.layers.1.mlp.dense_4h_to_h.weight",
+    "alpha": 3.29,
+    "xmin": 0.00242,
+    "ks": 0.036,
+    "lambdaMax": 0.0482,
+    "band": "weak"
+   },
+   {
+    "matrix": "gpt_neox.layers.2.mlp.dense_h_to_4h.weight",
+    "alpha": 3.83,
+    "xmin": 0.00545,
+    "ks": 0.043,
+    "lambdaMax": 0.405,
+    "band": "weak"
+   },
+   {
+    "matrix": "gpt_neox.layers.2.mlp.dense_4h_to_h.weight",
+    "alpha": 3.58,
+    "xmin": 0.00288,
+    "ks": 0.043,
+    "lambdaMax": 0.0211,
+    "band": "weak"
+   },
+   {
+    "matrix": "gpt_neox.layers.3.mlp.dense_h_to_4h.weight",
+    "alpha": 3.83,
+    "xmin": 0.0057,
+    "ks": 0.066,
+    "lambdaMax": 0.0329,
+    "band": "weak"
+   },
+   {
+    "matrix": "gpt_neox.layers.3.mlp.dense_4h_to_h.weight",
+    "alpha": 3.04,
+    "xmin": 0.00407,
+    "ks": 0.052,
+    "lambdaMax": 0.0583,
+    "band": "weak"
+   },
+   {
+    "matrix": "gpt_neox.layers.4.mlp.dense_h_to_4h.weight",
+    "alpha": 3.68,
+    "xmin": 0.00531,
+    "ks": 0.062,
+    "lambdaMax": 0.0462,
+    "band": "weak"
+   },
+   {
+    "matrix": "gpt_neox.layers.4.mlp.dense_4h_to_h.weight",
+    "alpha": 3.59,
+    "xmin": 0.00563,
+    "ks": 0.055,
+    "lambdaMax": 0.0491,
+    "band": "weak"
+   },
+   {
+    "matrix": "gpt_neox.layers.5.mlp.dense_h_to_4h.weight",
+    "alpha": 3.14,
+    "xmin": 0.00478,
+    "ks": 0.029,
+    "lambdaMax": 0.052,
+    "band": "weak"
+   },
+   {
+    "matrix": "gpt_neox.layers.5.mlp.dense_4h_to_h.weight",
+    "alpha": 4.29,
+    "xmin": 0.00714,
+    "ks": 0.061,
+    "lambdaMax": 0.219,
+    "band": "weak"
+   }
+  ],
+  "criterion": "[not_supported] no mechanism alignment is positive and significant (the spike is not (yet) a mechanism on this run)"
+ },
+ "labs": [
+  {
+   "id": "ocria",
+   "name": "OCRia-nano-1",
+   "figure": "assets/labs/ocria-mp-fit.png",
+   "caption": "MP fit of the character-level matrices",
+   "source": "OCRia-nano-1/Graphics/fig05_mp_fit.png"
+  },
+  {
+   "id": "mnn",
+   "name": "MNN-Pocket-0.3B",
+   "figure": "assets/labs/mnn-bbp-theta.png",
+   "caption": "BBP spike of the intervention kit",
+   "source": "MNN-Pocket-0.3B/Graphic/fig3_bbp_theta.png"
+  },
+  {
+   "id": "gemma",
+   "name": "Gemma3-1B-IT",
+   "figure": "assets/labs/gemma-headline-defect.png",
+   "caption": "The repetition defect that the intervention cures",
+   "source": "Gemma3-1B-IT/Graphics/fig10_headline_defect.png"
+  }
+ ],
+ "ocria": {
+  "arms": [
+   {
+    "arm": "base",
+    "phantomRate": 0.1571,
+    "phantomCharRate": 0.2667,
+    "blankSpecificity": 1.0,
+    "loopRho": 0.0,
+    "meanLoopShare": 0.0,
+    "cerClean": 0.0089,
+    "cerDegraded": 0.0834,
+    "cerControl": 0.0078,
+    "exactMatchClean": 0.8833,
+    "aucConfidence": 0.0961,
+    "aucGeometry": 0.8344,
+    "nFrames": 16990,
+    "controlKl": 0.0,
+    "controlMse": 0.0,
+    "nChangedTensors": 0,
+    "spectral": []
+   },
+   {
+    "arm": "classic",
+    "phantomRate": 0.0095,
+    "phantomCharRate": 0.0095,
+    "blankSpecificity": 1.0,
+    "loopRho": 0.0,
+    "meanLoopShare": 0.0,
+    "cerClean": 0.0094,
+    "cerDegraded": 0.1001,
+    "cerControl": 0.0114,
+    "exactMatchClean": 0.8667,
+    "aucConfidence": 0.001,
+    "aucGeometry": 0.8575,
+    "nFrames": 17246,
+    "controlKl": 0.009486,
+    "controlMse": 0.481529,
+    "nChangedTensors": 1,
+    "spectral": [
+     {
+      "tensor": "mix_fc2.2.weight",
+      "relFrobenius": 0.03441,
+      "nWeights": 73728,
+      "cosU1V": 0.3214,
+      "sigma1Share": 0.4446,
+      "twVerdict": "pass"
+     }
+    ]
+   },
+   {
+    "arm": "rcda_x",
+    "phantomRate": 0.0333,
+    "phantomCharRate": 0.0476,
+    "blankSpecificity": 1.0,
+    "loopRho": 0.0,
+    "meanLoopShare": 0.0,
+    "cerClean": 0.0095,
+    "cerDegraded": 0.1096,
+    "cerControl": 0.0172,
+    "exactMatchClean": 0.85,
+    "aucConfidence": 0.0083,
+    "aucGeometry": 0.9017,
+    "nFrames": 17014,
+    "controlKl": 0.08322,
+    "controlMse": 1.370705,
+    "nChangedTensors": 3,
+    "spectral": [
+     {
+      "tensor": "mix_fc2.0.weight",
+      "relFrobenius": 0.02896,
+      "nWeights": 73728,
+      "cosU1V": 0.7834,
+      "sigma1Share": 0.7498,
+      "twVerdict": "pass"
+     },
+     {
+      "tensor": "mix_fc2.1.weight",
+      "relFrobenius": 0.02239,
+      "nWeights": 73728,
+      "cosU1V": 0.8486,
+      "sigma1Share": 0.7329,
+      "twVerdict": "pass"
+     },
+     {
+      "tensor": "mix_fc2.2.weight",
+      "relFrobenius": 0.02942,
+      "nWeights": 73728,
+      "cosU1V": 0.7888,
+      "sigma1Share": 0.7279,
+      "twVerdict": "pass"
+     }
+    ]
+   }
+  ],
+  "protocol": {
+   "n_nontext": 210,
+   "n_clean": 120,
+   "conf_emit": 0.5,
+   "loop_ngram": 4,
+   "loop_threshold": 0.5,
+   "probe_seed": 0
+  }
+ },
+ "interventions": {
+  "ocria": {
+   "model": "llamaindex/OCRia-nano-1 (rec_latin fp32 rebuild + router with the round-3 reject head)",
+   "deployedInt8PhantomRate": 0.119,
+   "fp32PhantomRate": 0.1571
+  },
+  "mnn": {
+   "round3": {
+    "defect": "repetition_loop",
+    "rhoBaseline": 0.7,
+    "rhoEdited": 0.65,
+    "rhoReductionPp": 4.999999999999993,
+    "fprBaseline": 0.55,
+    "fprEdited": 0.6,
+    "pplRatio": 0.9654213270782839,
+    "wilcoxon": {
+     "rep4": 0.4652,
+     "distinct4": 0.4652,
+     "collapse": 0.1088
+    },
+    "nChangedGenerations": {
+     "bad": 5,
+     "good": 3
+    }
+   },
+   "round4": {
+    "base": {
+     "nGens": 18,
+     "rhoBadRu": 1.0,
+     "rhoGoodRu": 1.0,
+     "rhoGsm8kEn": 1.0,
+     "loopShareBadMean": 0.22778749999999998,
+     "loopShareGsmMean": 0.21875,
+     "finishedBadRu": 0.0,
+     "distinct4BadMean": 0.7708625
+    },
+    "edited": {
+     "nGens": 18,
+     "rhoBadRu": 1.0,
+     "rhoGoodRu": 1.0,
+     "rhoGsm8kEn": 1.0,
+     "loopShareBadMean": 0.190675,
+     "loopShareGsmMean": 0.24251666666666669,
+     "finishedBadRu": 0.0,
+     "distinct4BadMean": 0.8082
+    }
+   }
+  },
+  "gemma": {
+   "round8": {
+    "round": "RCDA-8 \u2014 the LlamaFactory round (formula arm + data arm)",
+    "model": "unsloth/gemma-3-1b-it@5b11413a10db4e486ef16a20101fd028f8f2499c",
+    "framework": "LlamaFactory 0.9.5 (load_model LoRA + CustomSeq2SeqTrainer)",
+    "hardware": "CPU-only validation box: 2 cores, 4 GB RAM, no GPU",
+    "protocol": "raw completion mode, greedy 192, 4-gram loops, threshold 0.5, 20 bad + 20 good + 5 control (RU/EN)",
+    "steps": 150,
+    "arms": {
+     "base": {
+      "rhoBad": 0.6,
+      "rhoGood": 0.1,
+      "loopShareBadMean": 0.5619,
+      "loopWasteBadMean": 103.3,
+      "pplControlMean": 10.9,
+      "hard12Mean": null,
+      "mild8Mean": null,
+      "repaired": null,
+      "klCtrl": null,
+      "penNormFinal": null,
+      "mseFinal": null,
+      "trainableParams": null,
+      "twViolations": null,
+      "cosU1VDeepMax": null,
+      "delta": {}
+     },
+     "rcda8_lora_formula": {
+      "rhoBad": 0.7,
+      "rhoGood": 0.1,
+      "loopShareBadMean": 0.656,
+      "loopWasteBadMean": 126.0,
+      "pplControlMean": 12.0,
+      "hard12Mean": 0.632,
+      "mild8Mean": 0.691,
+      "repaired": 3,
+      "klCtrl": 0.5119,
+      "penNormFinal": 0.0206,
+      "mseFinal": 0.545,
+      "trainableParams": 1310720,
+      "twViolations": 16,
+      "cosU1VDeepMax": 0.4357,
+      "delta": {
+       "rho_bad": 0.1,
+       "loop_share_mean_bad": 0.0941,
+       "loop_waste_mean_bad": 22.7,
+       "ppl_pct": 10.1
+      }
+     },
+     "sft_lora_data": {
+      "rhoBad": 0.4,
+      "rhoGood": 0.05,
+      "loopShareBadMean": 0.3928,
+      "loopWasteBadMean": 74.2,
+      "pplControlMean": 8.6,
+      "hard12Mean": 0.59,
+      "mild8Mean": 0.097,
+      "repaired": 5,
+      "klCtrl": 0.1201,
+      "penNormFinal": null,
+      "mseFinal": null,
+      "trainableParams": null,
+      "twViolations": null,
+      "cosU1VDeepMax": null,
+      "delta": {
+       "rho_bad": -0.2,
+       "loop_share_mean_bad": -0.1691,
+       "loop_waste_mean_bad": -29.1,
+       "ppl_pct": -21.1
+      }
+     }
+    }
+   },
+   "digest": {
+    "band": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tensorTypes": [
+     "down_proj",
+     "o_proj"
+    ],
+    "nTensors": 16,
+    "nViolations": 16,
+    "maxRelFrobenius": 0.01126,
+    "maxCosU1VDeep": 0.3263,
+    "maxCosU1VEarly": 0.6559
+   }
+  }
+ }
+}

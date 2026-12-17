@@ -1,0 +1,2819 @@
+{
+  "generatedAt": "2026-12-15T09:01:55Z",
+  "tolerance": {
+    "relative": 1e-09
+  },
+  "totalChecks": 463,
+  "parityChecks": 461,
+  "physicsChecks": 2,
+  "failedChecks": 0,
+  "maxRelativeError": 6.191429872540127e-14,
+  "passed": true,
+  "failures": [],
+  "checks": [
+    {
+      "name": "mp[0].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[0].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[0].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[0].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[0].cdfWithAtom",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[0].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[0].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[0].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[1].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[1].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[1].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[1].cdf",
+      "error": 2.581268532253489e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[1].cdfWithAtom",
+      "error": 2.581268532253489e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[1].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[1].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[1].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[2].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[2].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[2].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[2].cdf",
+      "error": 8.326672684688674e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[2].cdfWithAtom",
+      "error": 8.326672684688674e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[2].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[2].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[2].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[3].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[3].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[3].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[3].cdf",
+      "error": 1.5987211554602254e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[3].cdfWithAtom",
+      "error": 1.5987211554602254e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[3].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[3].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[3].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[4].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[4].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[4].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[4].cdf",
+      "error": 1.7208456881689926e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[4].cdfWithAtom",
+      "error": 1.7208456881689926e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[4].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[4].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[4].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[5].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[5].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[5].density",
+      "error": 2.7755575615628914e-17,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[5].cdf",
+      "error": 1.6986412276764895e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[5].cdfWithAtom",
+      "error": 1.6986412276764895e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[5].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[5].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[5].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[6].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[6].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[6].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[6].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[6].cdfWithAtom",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[6].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[6].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[6].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[7].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[7].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[7].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[7].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[7].cdfWithAtom",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[7].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[7].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[7].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[8].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[8].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[8].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[8].cdf",
+      "error": 4.746203430272544e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[8].cdfWithAtom",
+      "error": 4.746203430272544e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[8].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[8].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[8].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[9].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[9].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[9].density",
+      "error": 2.7755575615628914e-17,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[9].cdf",
+      "error": 1.0103029524088925e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[9].cdfWithAtom",
+      "error": 1.0103029524088925e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[9].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[9].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[9].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[10].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[10].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[10].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[10].cdf",
+      "error": 1.1435297153639112e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[10].cdfWithAtom",
+      "error": 1.1435297153639112e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[10].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[10].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[10].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[11].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[11].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[11].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[11].cdf",
+      "error": 1.2212453270876722e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[11].cdfWithAtom",
+      "error": 1.2212453270876722e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[11].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[11].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[11].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[12].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[12].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[12].density",
+      "error": 6.938893903907228e-18,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[12].cdf",
+      "error": 1.4876988529977098e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[12].cdfWithAtom",
+      "error": 1.4876988529977098e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[12].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[12].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[12].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[13].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[13].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[13].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[13].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[13].cdfWithAtom",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[13].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[13].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[13].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[14].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[14].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[14].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[14].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[14].cdfWithAtom",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[14].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[14].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[14].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[15].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[15].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[15].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[15].cdf",
+      "error": 1.5543122344752192e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[15].cdfWithAtom",
+      "error": 1.5543122344752192e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[15].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[15].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[15].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[16].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[16].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[16].density",
+      "error": 5.551115123125783e-17,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[16].cdf",
+      "error": 2.220446049250313e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[16].cdfWithAtom",
+      "error": 2.220446049250313e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[16].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[16].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[16].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[17].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[17].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[17].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[17].cdf",
+      "error": 5.551115123125783e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[17].cdfWithAtom",
+      "error": 5.551115123125783e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[17].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[17].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[17].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[18].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[18].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[18].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[18].cdf",
+      "error": 5.440092820663267e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[18].cdfWithAtom",
+      "error": 5.440092820663267e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[18].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[18].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[18].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[19].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[19].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[19].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[19].cdf",
+      "error": 7.255998116643482e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[19].cdfWithAtom",
+      "error": 7.255998116643482e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[19].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[19].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[19].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[20].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[20].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[20].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[20].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[20].cdfWithAtom",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[20].strict.density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[20].strict.lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[20].strict.upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[21].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[21].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[21].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[21].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[21].cdfWithAtom",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[22].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[22].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[22].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[22].cdf",
+      "error": 2.275957200481571e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[22].cdfWithAtom",
+      "error": 2.220446049250313e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[23].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[23].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[23].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[23].cdf",
+      "error": 5.2735593669694936e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[23].cdfWithAtom",
+      "error": 5.218048215738236e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[24].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[24].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[24].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[24].cdf",
+      "error": 6.217248937900877e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[24].cdfWithAtom",
+      "error": 6.217248937900877e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[25].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[25].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[25].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[25].cdf",
+      "error": 7.882583474838611e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[25].cdfWithAtom",
+      "error": 7.882583474838611e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[26].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[26].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[26].density",
+      "error": 3.469446951953614e-18,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[26].cdf",
+      "error": 1.1157741397482823e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[26].cdfWithAtom",
+      "error": 1.1213252548714081e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[27].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[27].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[27].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[27].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[27].cdfWithAtom",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[28].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[28].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[28].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[28].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[28].cdfWithAtom",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[29].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[29].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[29].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[29].cdf",
+      "error": 6.453171330633722e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[29].cdfWithAtom",
+      "error": 6.661338147750939e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[30].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[30].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[30].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[30].cdf",
+      "error": 2.0816681711721685e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[30].cdfWithAtom",
+      "error": 1.9984014443252818e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[31].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[31].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[31].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[31].cdf",
+      "error": 3.9968028886505635e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[31].cdfWithAtom",
+      "error": 3.9968028886505635e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[32].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[32].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[32].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[32].cdf",
+      "error": 4.3021142204224816e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[32].cdfWithAtom",
+      "error": 4.218847493575595e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[33].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[33].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[33].density",
+      "error": 3.469446951953614e-18,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[33].cdf",
+      "error": 4.246603069191224e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[33].cdfWithAtom",
+      "error": 4.3298697960381105e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[34].lower",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[34].upper",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[34].density",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[34].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "mp[34].cdfWithAtom",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[0].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[0].pdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[1].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[1].pdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[2].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[2].pdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[3].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[3].pdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[4].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[4].pdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[5].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[5].pdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[6].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[6].pdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[7].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[7].pdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[8].cdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "tw[8].pdf",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[0].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[0].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[0].supercritical",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[0].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[0].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[1].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[1].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[1].supercritical",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[1].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[1].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[2].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[2].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[2].supercritical",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[2].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[2].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[3].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[3].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[3].supercritical",
+      "reference": true,
+      "js": true,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[3].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[3].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[4].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[4].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[4].supercritical",
+      "reference": true,
+      "js": true,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[4].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[4].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[5].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[5].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[5].supercritical",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[5].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[5].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[6].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[6].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[6].supercritical",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[6].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[6].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[7].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[7].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[7].supercritical",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[7].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[7].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[8].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[8].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[8].supercritical",
+      "reference": true,
+      "js": true,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[8].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[8].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[9].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[9].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[9].supercritical",
+      "reference": true,
+      "js": true,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[9].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[9].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[10].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[10].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[10].supercritical",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[10].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[10].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[11].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[11].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[11].supercritical",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[11].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[11].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[12].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[12].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[12].supercritical",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[12].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[12].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[13].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[13].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[13].supercritical",
+      "reference": true,
+      "js": true,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[13].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[13].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[14].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[14].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[14].supercritical",
+      "reference": true,
+      "js": true,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[14].strict.critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[14].strict.lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[15].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[15].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[15].supercritical",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[16].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[16].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[16].supercritical",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[17].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[17].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[17].supercritical",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[18].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[18].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[18].supercritical",
+      "reference": true,
+      "js": true,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[19].critical",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[19].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "bbp[19].supercritical",
+      "reference": true,
+      "js": true,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "spike[0].eigenvalues",
+      "error": 9.959086942172718e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "spike[0].populationEigenvalues",
+      "error": 1.2837417241315086e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "spike[1].eigenvalues",
+      "error": 7.99230064977689e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "spike[1].populationEigenvalues",
+      "error": 7.99230064977689e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "spike[2].eigenvalues",
+      "error": 1.571234534464929e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "spike[2].populationEigenvalues",
+      "error": 1.5661054496245362e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "spike[3].eigenvalues",
+      "error": 5.806783961705594e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "spike[3].populationEigenvalues",
+      "error": 6.191429872540127e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "spike[3].separated",
+      "reference": true,
+      "js": true,
+      "ok": true,
+      "kind": "physics"
+    },
+    {
+      "name": "spike[4].eigenvalues",
+      "error": 5.719402582859979e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "spike[4].populationEigenvalues",
+      "error": 5.944130907837565e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "spike[4].pinned",
+      "error": 0.04040703650444008,
+      "ok": true,
+      "kind": "physics"
+    },
+    {
+      "name": "layer[0].lambdaMax",
+      "error": 5.3368931326233365e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].lambdaMin",
+      "error": 1.1657341758564144e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].lambdaMean",
+      "error": 4.110400376440732e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].mpUpper",
+      "error": 4.1571641913363816e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].mpLower",
+      "error": 3.608224830031759e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].q",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].bbpTheta",
+      "error": 1.6917432196150345e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].spectralGap",
+      "error": 5.01129920401509e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].sigma2",
+      "error": 4.110400376440732e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].trace",
+      "error": 4.18251266374671e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].twScale",
+      "error": 2.0122792321330962e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].twFluctuation",
+      "error": 4.3641129039322466e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].twPValue",
+      "error": 2.8102520310824275e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].ksDistance",
+      "error": 4.3021142204224816e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].entropy",
+      "error": 1.534206088411815e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].participationRatio",
+      "error": 5.781848446139461e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].signalDetected",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].nBulkEigvals",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].nOutlierEigvals",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].eigenvalues",
+      "error": 7.136450949538512e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[0].legacySpectrum",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].lambdaMax",
+      "error": 3.1408600358065684e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].lambdaMin",
+      "error": 4.649058915617843e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].lambdaMean",
+      "error": 3.552713678800501e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].mpUpper",
+      "error": 3.657113000969055e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].mpLower",
+      "error": 6.591949208711867e-17,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].q",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].bbpTheta",
+      "error": 9.585942762440556e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].spectralGap",
+      "error": 3.0146809663240113e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].sigma2",
+      "error": 3.552713678800501e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].trace",
+      "error": 3.7731120824873896e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].twScale",
+      "error": 2.498001805406602e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].twFluctuation",
+      "error": 2.1926206230912615e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].twPValue",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].ksDistance",
+      "error": 6.772360450213455e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].entropy",
+      "error": 2.920256721224183e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].participationRatio",
+      "error": 4.02379854273143e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].signalDetected",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].nBulkEigvals",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].nOutlierEigvals",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].eigenvalues",
+      "error": 7.044797007034832e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[1].legacySpectrum",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].lambdaMax",
+      "error": 1.308244759226703e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].lambdaMin",
+      "error": 9.367506770274758e-17,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].lambdaMean",
+      "error": 1.1636294459174196e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].mpUpper",
+      "error": 1.1978834985962964e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].mpLower",
+      "error": 3.3306690738754696e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].q",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].bbpTheta",
+      "error": 1.7361924062134236e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].spectralGap",
+      "error": 1.3112685415468787e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].sigma2",
+      "error": 1.1636294459174196e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].trace",
+      "error": 1.1636294459174196e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].twScale",
+      "error": 2.220446049250313e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].twFluctuation",
+      "error": 6.899861031274253e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].twPValue",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].ksDistance",
+      "error": 1.0547118733938987e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].entropy",
+      "error": 2.0115366261494722e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].participationRatio",
+      "error": 7.178344991800127e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].signalDetected",
+      "reference": true,
+      "js": true,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].nBulkEigvals",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].nOutlierEigvals",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].eigenvalues",
+      "error": 3.273557244700035e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[2].legacySpectrum",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].lambdaMax",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].lambdaMin",
+      "error": 7.494005416219807e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].lambdaMean",
+      "error": 1.5543122344752192e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].mpUpper",
+      "error": 1.7261405678043806e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].mpLower",
+      "error": 3.885780586188048e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].q",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].bbpTheta",
+      "error": 2.9206947552600804e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].spectralGap",
+      "error": 3.357950437862378e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].sigma2",
+      "error": 1.5543122344752192e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].trace",
+      "error": 1.7477173249019353e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].twScale",
+      "error": 3.469446951953614e-17,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].twFluctuation",
+      "error": 3.4621537183024524e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].twPValue",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].ksDistance",
+      "error": 4.451994328746878e-14,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].entropy",
+      "error": 3.1379115555344475e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].participationRatio",
+      "error": 7.177230389160021e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].signalDetected",
+      "reference": true,
+      "js": true,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].nBulkEigvals",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].nOutlierEigvals",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].eigenvalues",
+      "error": 4.954182326703088e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[3].legacySpectrum",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].lambdaMax",
+      "error": 1.5823119395560256e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].lambdaMin",
+      "error": 2.9976021664879227e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].lambdaMean",
+      "error": 2.3133956118761354e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].mpUpper",
+      "error": 2.3429930400273728e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].mpLower",
+      "error": 7.771561172376096e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].q",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].bbpTheta",
+      "error": 8.977976902800394e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].spectralGap",
+      "error": 1.1128966708467617e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].sigma2",
+      "error": 2.3522762103950623e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].trace",
+      "error": 2.332835911135599e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].twScale",
+      "error": 6.106226635438361e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].twFluctuation",
+      "error": 7.321856501637791e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].twPValue",
+      "error": 2.8622937353617317e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].ksDistance",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].entropy",
+      "error": 3.3527512540344214e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].participationRatio",
+      "error": 7.163261487422377e-16,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].signalDetected",
+      "reference": false,
+      "js": false,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].nBulkEigvals",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].nOutlierEigvals",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].eigenvalues",
+      "error": 5.898811084340132e-15,
+      "ok": true,
+      "kind": "parity"
+    },
+    {
+      "name": "layer[4].legacySpectrum",
+      "error": 0.0,
+      "ok": true,
+      "kind": "parity"
+    }
+  ]
+}

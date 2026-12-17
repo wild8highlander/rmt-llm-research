@@ -21,6 +21,7 @@ from rmt_llm.circular_ensembles import (
     attention_phase_spectrum,
     circular_eigenvalues,
     circular_ensemble,
+    circular_form_factor_ramp,
     form_factor,
     haar_orthogonal,
     haar_unitary,
@@ -152,6 +153,47 @@ class TestFormFactor:
         K4 = theoretical_form_factor(tau, beta=4)
         # They should differ (higher β → stronger repulsion → lower K for small τ).
         assert not np.allclose(K1, K2)
+
+
+# ─── Universal ramp-to-plateau reference ───────────────────────────────────
+class TestCircularFormFactorRamp:
+    """The curve the live laboratory measures the form factor against."""
+
+    def test_ramp_is_linear_below_one(self):
+        K = circular_form_factor_ramp([0.0, 0.25, 0.5, 0.75])
+        np.testing.assert_allclose(K, [0.0, 0.25, 0.5, 0.75])
+
+    def test_plateau_above_one(self):
+        K = circular_form_factor_ramp([1.0, 1.5, 4.0])
+        np.testing.assert_allclose(K, [1.0, 1.0, 1.0])
+
+    def test_continuous_at_one(self):
+        left = circular_form_factor_ramp([1.0 - 1e-9])[0]
+        right = circular_form_factor_ramp([1.0])[0]
+        assert abs(left - right) < 1e-9
+
+    def test_repository_curve_is_discontinuous_at_one(self):
+        """The beta-dependent curve jumps at tau = 1 - the reason the ramp exists."""
+        left = theoretical_form_factor([1.0 - 1e-9], beta=2)[0]
+        right = theoretical_form_factor([1.0], beta=2)[0]
+        assert abs(left - right) > 0.1
+
+    def test_measured_haar_form_factor_follows_the_ramp(self):
+        """Averaged over Haar unitaries the measured curve tracks min(tau, 1)."""
+        n = 32
+        curves = []
+        for s in range(16):
+            U = haar_unitary(n, rng=np.random.default_rng(100 + s))
+            phases = np.sort(np.angle(np.linalg.eigvals(U)))
+            tau, K = form_factor(phases, max_k=2 * n)
+            curves.append(K)
+        mean_K = np.mean(curves, axis=0)
+        ramp = circular_form_factor_ramp(tau)
+        assert np.corrcoef(mean_K, ramp)[0, 1] > 0.8
+        plateau = mean_K[tau >= 1].mean()
+        assert 0.85 < plateau < 1.15
+        mid = mean_K[(tau > 0.25) & (tau < 0.75)].mean()
+        assert 0.25 < mid < 0.75
 
 
 # ─── Number variance tests ─────────────────────────────────────────────────

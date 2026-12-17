@@ -210,7 +210,7 @@ on OCRia's weights and live states:
 
 The parent's lever, transplanted to the CTC timeline and extended:
 
-```
+```text
 L = pen / pen0 + β · relu(mse − cap)            (+ the formula stack in rcda_x)
 
 pen   = mean_frames Σ_c relu(ℓ_c − ℓ_0)² / K      ← head: energy of the frame's
@@ -386,7 +386,7 @@ third time in this kit, the simplest lever beats the bigger one.
 
 ## 📁 Repository layout
 
-```
+```text
 OCRia-nano-1/
 ├── README.md                  ← you are here
 ├── AUDIT.md                   ← audit trail incl. the five measured lessons

@@ -197,6 +197,7 @@ extra:
 # ─── Navigation ──────────────────────────────────────────────────────────────
 nav:
   - Home: index.md
+  - Live Laboratory: lab.md
   - Getting Started:
       - Installation: getting-started/installation.md
       - Quick Start: getting-started/quick-start.md

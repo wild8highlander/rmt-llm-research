@@ -20,7 +20,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from rmt_llm.marchenko_pastur import mp_bounds, mp_density, mp_cdf
-from rmt_llm.bbp_transition import bbp_lambda_max, bbp_is_spiked
+from rmt_llm.bbp_transition import bbp_lambda_max, bbp_is_supercritical
 from rmt_llm.tracy_widom import tracy_widom_cdf, tracy_widom_mean
 ```
 
@@ -85,18 +85,19 @@ theta = 1.5      # signal strength
 q = 0.5
 
 # Is this spiked?
-spiked = bbp_is_spiked(theta, q)
+spiked = bbp_is_supercritical(theta, q)
 print(f"theta={theta}, q={q} -> spiked: {spiked}")
 # spiked: True (because theta > sqrt(q) = 0.707)
 
 # Where does the largest eigenvalue go?
-lambda_max = bbp_lambda_max(theta, q, sigma=1.0)
+lambda_max = bbp_lambda_max(theta, q, sigma2=1.0)
 print(f"Predicted lambda_max: {lambda_max:.3f}")
-# Predicted lambda_max: 2.729
+# Predicted lambda_max: 3.333
 ```
 
 The BBP threshold is $\theta_c = \sqrt{q}$. Below it, $\lambda_{\max}$ sticks
-to the MP edge; above it, $\lambda_{\max}$ follows $\theta$.
+to the MP edge; above it, $\lambda_{\max} = \sigma^2(1+\phi)(1+q/\phi)$ with
+$\phi = \theta/\sigma^2$ — the branch is continuous at the threshold.
 
 ---
 

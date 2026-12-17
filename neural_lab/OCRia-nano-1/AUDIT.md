@@ -21,7 +21,7 @@ activation rounding suppresses marginal phantom emissions.
 
 ## 2. The pre-registered chain
 
-```
+```text
 make_corpora.py (seed 7)  →  rebuild_latin.py  →  ocria_probe.py (seed 0)
   → spectral_audit.py (seed 0)  →  ocria_train.py (seed 0, both arms)
   → ocria_benchmark.py (seed 0, 3 arms)  →  ocria_summarise.py  →  make_graphics.py

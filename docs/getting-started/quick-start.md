@@ -19,8 +19,8 @@ Need details? See [Installation](installation.md).
 ## 2. Run the test suite
 
 ```bash
-pytest -v                              # 240+ Python tests
-make test-tiny-gpt                     # 101 TinyGPT tests only
+pytest -v                              # 456 Python tests
+make test-tiny-gpt                     # 379 laboratory tests only
 make test-all                          # all 8 languages (slow!)
 ```
 

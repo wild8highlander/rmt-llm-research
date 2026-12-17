@@ -79,7 +79,12 @@ direction in an activation matrix is a rank-1 spike on top of the MP bulk.
 the Baik–Ben Arous–Péché (2005) phase transition at θ_c = √q:
 
 - subcritical (θ ≤ θ_c): λ_max → λ₊ = σ²(1+√q)² — the spike hides in the bulk;
-- supercritical (θ > θ_c): λ_max → σ²(1 + θ²/q) — the outlier detaches.
+- supercritical (θ > θ_c): λ_max → σ²(1 + φ)(1 + q/φ), φ = θ/σ² — the outlier
+  detaches. The branch is **continuous** at θ_c: it returns exactly λ₊ there.
+
+The pre-correction branch σ²(1 + θ²/q) is discontinuous at the threshold and
+is kept only as `bbp_lambda_max_legacy` for comparison and for
+reproducing figures rendered before the fix.
 
 Near the transition, fluctuations scale as N^(−1/3) (Tracy-Widom scaling) —
 which is exactly why `tracy_widom.py` matters for thresholds.
@@ -88,23 +93,24 @@ which is exactly why `tracy_widom.py` matters for thresholds.
 
 | function | signature | role |
 |---|---|---|
-| `bbp_critical_theta` | `(q) -> θ_c` | √q, the detectability threshold |
+| `bbp_critical_theta` | `(q, sigma2=1.0) -> θ_c` | σ²√q — the detectability threshold |
 | `bbp_lambda_max` | `(theta, q, sigma2=1.0) -> float` | piecewise formula above — the *detector's decision surface* |
+| `bbp_lambda_max_legacy` | `(theta, q, sigma2=1.0) -> float` | the pre-correction branch σ²(1+θ²/q) — comparison only |
 | `bbp_signal_separation` | `(theta, q, sigma2=1.0) -> float` | λ_max − λ₊; positive gap = signal detected |
-| `bbp_is_supercritical` | `(theta, q) -> bool` | the boolean verdict used by detectors |
+| `bbp_is_supercritical` | `(theta, q, sigma2=1.0) -> bool` | the boolean verdict used by detectors |
 | `bbp_fluctuation_scaling` | `(n, q) -> n^(-1/3)` | threshold width vs matrix size (TW regime) |
-| `bbp_sample` | `(n, t, theta, sigma2=1.0, rng=None) -> ndarray` | spiked covariance sampler: rank-1 spike added along the first row of X |
+| `bbp_sample` | `(n, t, theta, sigma2=1.0, rng=None) -> ndarray` | spiked covariance sampler: population spike Σ = σ²I + θvvᵀ |
 
 *Usage (verified on this repo):*
 
 ```python
 from rmt_llm.bbp_transition import bbp_critical_theta, bbp_lambda_max, bbp_is_supercritical
 bbp_critical_theta(0.1)      # 0.31622776601683794
-bbp_lambda_max(2.0, 0.1)     # 41.0  (supercritical: 1 + 4/0.1 = 41 × σ²)
+bbp_lambda_max(2.0, 0.1)     # 3.15  (supercritical: (1+θ)(1+q/θ))
 bbp_is_supercritical(2.0, 0.1)   # True
 ```
 
-*Tests & artifacts.* 11 tests in `test_bbp_transition.py`. The banner GIF
+*Tests & artifacts.* 13 tests in `test_rmt_llm.py` (TestBBPTransition). The banner GIF
 on the root README animates `bbp_lambda_max` crossing θ_c; the
 `08_ncrit_threshold` charts in `laboratory/results/charts/` are the lab-scale
 version of the same computation. Monograph: `docs/monographs/M04_blackgold_v2/`

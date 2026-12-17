@@ -35,7 +35,7 @@ cd rmt-llm-research
 pip install -e ".[dev]"
 
 # 3. Run tests
-pytest -v                              # 240+ tests across Python
+pytest -v                              # 456 tests across Python (482 with the [bench] extra)
 make test-all                          # all 8 languages (slow)
 
 # 4. Train TinyGPT (30 epochs, ~17 min on CPU)

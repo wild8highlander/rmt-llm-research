@@ -24,6 +24,7 @@ from rmt_llm.bbp_transition import (
     bbp_fluctuation_scaling,
     bbp_is_supercritical,
     bbp_lambda_max,
+    bbp_lambda_max_legacy,
     bbp_sample,
     bbp_signal_separation,
 )
@@ -250,11 +251,11 @@ class TestBBPTransition:
                 np.testing.assert_allclose(lam_max, lam_plus, rtol=1e-10)
 
     def test_supercritical_regime(self):
-        """theta > sqrt(q): lambda_max = sigma^2 * (1 + theta^2 / q)."""
+        """theta > sqrt(q): lambda_max = sigma^2 (1 + phi)(1 + q/phi), phi = theta/sigma^2."""
         q = 0.5
         for theta in [1.0, 1.5, 2.0]:
             lam_max = bbp_lambda_max(theta, q, 1.0)
-            expected = 1.0 * (1.0 + theta**2 / q)
+            expected = (1.0 + theta) * (1.0 + q / theta)
             np.testing.assert_allclose(lam_max, expected, rtol=1e-10)
 
     def test_signal_separation_zero_below(self):
@@ -283,13 +284,40 @@ class TestBBPTransition:
         assert np.all(np.diff(eigs) >= 0)
 
     def test_continuous_at_transition(self):
-        """lambda_max should be continuous at theta = sqrt(q)."""
+        """lambda_max is continuous at theta = sqrt(q) and equals the bulk edge."""
         q = 0.5
         theta_c = bbp_critical_theta(q)
         lam_at = bbp_lambda_max(theta_c, q, 1.0)
-        lam_above = bbp_lambda_max(theta_c + 0.1, q, 1.0)
-        # The function is continuous but has a kink; values should be close
-        np.testing.assert_allclose(lam_at, lam_above, atol=1.0)
+        lam_plus = (1.0 + math.sqrt(q)) ** 2
+        np.testing.assert_allclose(lam_at, lam_plus, rtol=1e-10)
+        # The right-hand limit collapses onto the same value.
+        lam_above = bbp_lambda_max(theta_c * (1.0 + 1e-9), q, 1.0)
+        np.testing.assert_allclose(lam_at, lam_above, rtol=1e-6)
+
+    def test_legacy_branch_is_discontinuous(self):
+        """The pre-correction branch jumps at the threshold — kept for comparison."""
+        q = 0.5
+        theta_c = bbp_critical_theta(q)
+        lam_at = bbp_lambda_max_legacy(theta_c, q, 1.0)
+        lam_above = bbp_lambda_max_legacy(theta_c * (1.0 + 1e-9), q, 1.0)
+        lam_plus = (1.0 + math.sqrt(q)) ** 2
+        np.testing.assert_allclose(lam_at, lam_plus, rtol=1e-10)
+        # The legacy branch leaves the edge discontinuously and, right above
+        # the threshold, even predicts a lambda_max *inside* the bulk.
+        assert abs(lam_above - lam_plus) > 0.2 * lam_plus
+        assert lam_above < lam_plus
+        # The corrected branch does not have that defect.
+        lam_fixed = bbp_lambda_max(theta_c * (1.0 + 1e-9), q, 1.0)
+        np.testing.assert_allclose(lam_fixed, lam_plus, rtol=1e-6)
+
+    def test_sample_matches_theory(self):
+        """The sampler and the asymptotic formula share one parametrisation."""
+        rng = np.random.default_rng(1234)
+        q = 0.5
+        theta = 2.0
+        eigs = bbp_sample(400, 800, theta, 1.0, rng)
+        theory = bbp_lambda_max(theta, q, 1.0)
+        assert abs(eigs[-1] - theory) / theory < 0.05
 
 
 # ============================================================

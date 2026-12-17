@@ -46,4 +46,4 @@ winner arm **reject_row**, gates pass: True
 | F4 ability reject wins | n/a (no class) | 0.0 |
 | F4 transfer reject rate (structured/noise/blank) | n/a | **0.9111** (0.8333/0.9/1.0) |
 | head edit spectrum | — | λmax/λ₊ 3.71, spikes>2λ₊ 1 (single_spike true), cos(v₁, w_init) 0.5692 |
-| export | — | trunk identical True, flip bitwise True, script rows max|Δ| 0.0 |
+| export | — | trunk identical True, flip bitwise True, script rows max\|Δ\| 0.0 |

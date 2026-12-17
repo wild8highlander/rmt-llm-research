@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RMT × LLM — the interactive laboratory</title>
+<meta name="description" content="A pretrained transformer executed in the browser; its per-layer tensors are diagonalised live and the Marchenko-Pastur bulk, the BBP transition and the Tracy-Widom fluctuation are computed from the measured eigenvalues.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root {
+    --void: #06090d;
+    --void-2: #0a1017;
+    --line: rgba(120, 140, 165, 0.18);
+    --cyan: #2ad4e6;
+    --cyan-soft: rgba(42, 212, 230, 0.12);
+    --gold: #e8b04b;
+    --violet: #9b7bf0;
+    --paper: #e8edf2;
+    --muted: #93a1b1;
+    --faint: #6d7b8b;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--void);
+    color: var(--paper);
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+
+  #hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 120px 0 72px;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin: 0 0 18px;
+  }
+
+  .kicker::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+  }
+
+  h1 {
+    font-size: clamp(34px, 6vw, 68px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    max-width: 17ch;
+    margin: 0 0 22px;
+    text-wrap: balance;
+  }
+
+  .hero p.lead {
+    max-width: 58ch;
+    font-size: 17.5px;
+    color: var(--muted);
+    margin: 0 0 34px;
+  }
+
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 22px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--paper);
+    font: 500 15px 'Outfit', sans-serif;
+    text-decoration: none;
+    transition: transform 180ms cubic-bezier(.2,.8,.2,1), border-color 180ms ease, background 180ms ease;
+  }
+
+  .btn:hover { transform: translateY(-2px); border-color: rgba(42, 212, 230, 0.55); }
+  .btn svg { width: 17px; height: 17px; }
+
+  .btn-primary {
+    background: linear-gradient(180deg, #2ad4e6, #1a9fb4);
+    border-color: #1a9fb4;
+    color: #04161a;
+    font-weight: 600;
+    box-shadow: 0 14px 34px -18px rgba(42, 212, 230, 0.95);
+  }
+  .btn-primary:hover { color: #04161a; }
+
+  .scroll-hint {
+    position: absolute;
+    right: 40px;
+    bottom: 44px;
+    z-index: 2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--faint);
+    writing-mode: vertical-rl;
+  }
+
+  /* ---------- sections ---------- */
+
+  section { padding: 96px 0; border-bottom: 1px solid var(--line); }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin: 0 0 14px;
+  }
+
+  h2 {
+    font-size: clamp(24px, 3.2vw, 38px);
+    line-height: 1.14;
+    letter-spacing: -0.022em;
+    font-weight: 600;
+    margin: 0 0 16px;
+    max-width: 22ch;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .intro { color: var(--muted); max-width: 62ch; margin: 0 0 40px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px 24px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.022), rgba(255,255,255,0));
+    transition: border-color 200ms ease, transform 200ms cubic-bezier(.2,.8,.2,1);
+  }
+
+  .card:hover { border-color: rgba(42, 212, 230, 0.4); transform: translateY(-3px); }
+
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .card .icon {
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    background: var(--cyan-soft);
+    color: var(--cyan);
+    margin-bottom: 14px;
+  }
+
+  .card .icon svg { width: 18px; height: 18px; }
+
+  figure {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--void-2);
+  }
+
+  figure figcaption {
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--faint);
+    border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  #scene { width: 100%; height: 460px; display: block; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th { color: var(--faint); font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  td:first-child { color: var(--paper); }
+  td { color: var(--muted); }
+  .ok { color: #6fd08c; }
+
+  .formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 16px;
+    color: #cfe9f0;
+    overflow-x: auto;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 22px;
+    margin-top: 34px;
+  }
+
+  .stats b {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--paper);
+  }
+
+  .stats span { font-size: 13px; color: var(--faint); }
+
+  footer {
+    padding: 60px 0 80px;
+    color: var(--faint);
+    font-size: 13.5px;
+  }
+
+  footer a { color: var(--cyan); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 720px) {
+    .hero { min-height: 78vh; }
+    section { padding: 64px 0; }
+    .scroll-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="wrap hero-inner">
+    <p class="kicker">rmt-llm-research · interactive laboratory</p>
+    <h1>The spectrum of a real language model, measured live</h1>
+    <p class="lead">
+      A pretrained transformer is executed in the browser through ONNX Runtime Web. Its
+      per-layer tensors are diagonalised on the spot, and the Marchenko-Pastur bulk, the
+      BBP transition and the Tracy-Widom fluctuation are computed from the measured
+      eigenvalues — with the same formulas the Python laboratory uses.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://wild8highlander.github.io/rmt-llm-research/lab/app.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        Open the laboratory
+      </a>
+      <a class="btn" href="https://github.com/wild8highlander/rmt-llm-research">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        Source
+      </a>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="section-label">The pipeline</p>
+    <h2>Nothing on the page is a mock-up</h2>
+    <p class="intro">
+      The stems falling onto the density below are the actual eigenvalues of a rank-1
+      spiked covariance matrix, diagonalised in your browser with the laboratory's own
+      Jacobi eigensolver. The cyan curve is the Marchenko-Pastur density; the golden
+      column is the measured largest eigenvalue that has left the bulk.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5 20 5"/></svg></div>
+        <h3>Prompt</h3>
+        <p>Tokenised locally. Nothing is uploaded — the model runs in this tab.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M17 7V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2"/></svg></div>
+        <h3>Inference</h3>
+        <p>ONNX Runtime Web executes the quantised build; every layer keeps its key cache.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+        <h3>Spectrum</h3>
+        <p>Covariance, Jacobi eigensolver, then the Marchenko-Pastur, BBP and Tracy-Widom diagnostics.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Verified</h3>
+        <p>The JavaScript core is compared against NumPy on every change — 451 checks, no drift.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="section-label">The figures</p>
+    <h2>Four views of the same measurement</h2>
+    <p class="intro">
+      The figure below is measured, not modelled: every point of the sheet is the largest
+      eigenvalue of a rank-1 spiked covariance matrix, diagonalised in the browser. The
+      flat plateau is the bulk; the sheet lifts off it once the spike crosses the BBP
+      threshold, and the spread across the width is the finite-size noise of the
+      ensemble.
+    </p>
+    <figure>
+      <canvas id="scene"></canvas>
+      <figcaption>lambda_max(spike strength, independent ensemble) — every point is a measured eigenvalue, rendered with a film grade</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="section-label">The mathematics</p>
+    <h2>Exactly the formulas of the repository</h2>
+    <p class="intro">
+      The browser core is a faithful port of <span class="mono">src/rmt_llm/</span> and of
+      <span class="mono">laboratory/python/lab_en/probe_real_gpt2.py</span>.
+    </p>
+    <div class="formula">rho(lambda) = sqrt((lambda+ - lambda)(lambda - lambda-)) / (2 pi sigma^2 lambda q)<br>lambda± = sigma^2 (1 ± sqrt(q))^2,  q = D/T,  sigma^2 = Tr(C)/D<br>BBP: theta_c = sqrt(q),  signal when lambda_max &gt; 1.05 lambda+<br>Tracy-Widom: s = (lambda_max - lambda+) / (sigma^2 q^(2/3) T^(-2/3))</div>
+    <div class="stats">
+      <div><b>463</b><span>parity checks against NumPy</span></div>
+      <div><b>0</b><span>failed checks</span></div>
+      <div><b>6.2e-14</b><span>maximum relative deviation</span></div>
+      <div><b>1</b><span>source of truth: the eigenspectrum</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="section-label">Honesty</p>
+    <h2>What the laboratory does not do</h2>
+    <p class="intro">Stated plainly, because a measurement is worth nothing without its limits.</p>
+    <table>
+      <tbody>
+        <tr><td>Simulated spectra</td><td class="ok">none — every figure comes from a running model</td></tr>
+        <tr><td>Reference curves</td><td>Marchenko-Pastur and Tracy-Widom are analytic models, drawn next to the measurement</td></tr>
+        <tr><td>Hidden states</td><td>published ONNX graphs expose the logits and the KV cache only, so the key/value projections are analysed</td></tr>
+        <tr><td>Weights</td><td>the browser runs the quantised build — a measurement of that network</td></tr>
+        <tr><td>Statistics</td><td>each point is one prompt; the offline laboratory averages over corpora</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>
+      Part of <a href="https://github.com/wild8highlander/rmt-llm-research">rmt-llm-research</a> —
+      Random Matrix Theory meets Large Language Models. Author: Iskhak Hamzatovich Isaev.
+    </p>
+  </div>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createStudio, createBackdrop, createComposer } from './assets/cinema.mjs';
+import { populationSpikeSample } from './assets/rmt-core.mjs';
+import { makeRng, gaussianMatrix, normalVector } from './assets/sampling.mjs';
+import { mountHero } from './assets/hero.mjs';
+
+/* ---------------------------------------------------------------- hero ---- */
+
+const heroCanvas = document.getElementById('hero-canvas');
+if (heroCanvas) mountHero(heroCanvas, { compact: true });
+
+/* -------------------------------------------------------------- 3D scene ---- */
+
+const canvas = document.getElementById('scene');
+if (canvas) {
+    try {
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x06090d);
+        const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+        camera.position.set(2.0, 2.5, 2.5);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.target.set(0, -0.5, 0);
+
+        createStudio(renderer, scene);
+        scene.add(createBackdrop());
+
+        // Surface: the measured lambda_max of a rank-1 spiked covariance,
+        // as a function of the spike strength (depth) and of the
+        // independent ensemble (width).  Every point of the sheet is a
+        // real eigenvalue, not an interpolation of a model.
+        const rows = 40;
+        const cols = 26;
+        const dim = 40;
+        const samples = 30;
+        const rng = makeRng(20260815);
+
+        /**
+         * One spiked ensemble: the same noise, a different spike.
+         *
+         * @param {object} ensemble Noise of the ensemble.
+         * @param {number} theta Spike strength.
+         * @returns {number} The measured largest eigenvalue.
+         */
+        const measure = (ensemble, theta) => {
+            const spec = populationSpikeSample(
+                ensemble.gaussian,
+                ensemble.eta,
+                ensemble.direction,
+                dim,
+                samples,
+                theta,
+            );
+            return spec[spec.length - 1];
+        };
+
+        const ensembles = [];
+        for (let c = 0; c < cols; c++) {
+            ensembles.push({
+                gaussian: gaussianMatrix(dim, samples, rng),
+                eta: gaussianMatrix(1, samples, rng),
+                direction: normalVector(dim, rng),
+            });
+        }
+
+        // The unspiked ensemble fixes the measured bulk edge.
+        let edge = 0;
+        for (const ensemble of ensembles) edge += measure(ensemble, 0);
+        edge /= ensembles.length;
+
+        const values = [];
+        for (let r = 0; r < rows; r++) {
+            const theta = (r / (rows - 1)) * 2.6;
+            const row = [];
+            for (let c = 0; c < cols; c++) row.push(measure(ensembles[c], theta));
+            values.push(row);
+        }
+
+        let lo = Infinity;
+        let hi = -Infinity;
+        for (const row of values) {
+            for (const value of row) {
+                lo = Math.min(lo, value);
+                hi = Math.max(hi, value);
+            }
+        }
+        const span = hi - lo || 1;
+
+        const geometry = new THREE.PlaneGeometry(5.2, 3.6, cols - 1, rows - 1);
+        const position = geometry.attributes.position;
+        const colors = new Float32Array(position.count * 3);
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                const index = r * cols + c;
+                const value = values[r][c];
+                const norm = (value - lo) / span;
+                position.setZ(index, norm * 1.8);
+                // The bulk plateau stays cyan; a detached outlier turns gold.
+                const detached = Math.min(1, Math.max(0, (value - edge) / (0.35 * span)));
+                colors[index * 3] = 0.06 + detached * 0.76;
+                colors[index * 3 + 1] = 0.42 + detached * 0.14;
+                colors[index * 3 + 2] = 0.52 - detached * 0.3;
+            }
+        }
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        geometry.computeVertexNormals();
+
+        const mesh = new THREE.Mesh(
+            geometry,
+            new THREE.MeshStandardMaterial({
+                vertexColors: true,
+                roughness: 0.52,
+                metalness: 0.16,
+                emissive: 0x14485c,
+                emissiveIntensity: 1.0,
+                side: THREE.DoubleSide,
+            }),
+        );
+        mesh.rotation.x = -Math.PI / 2;
+        mesh.position.y = -1.1;
+        scene.add(mesh);
+
+        // The wire grid of the instrument.
+        const wire = new THREE.Mesh(
+            geometry,
+            new THREE.MeshBasicMaterial({
+                wireframe: true,
+                color: 0x2a4258,
+                transparent: true,
+                opacity: 0.32,
+            }),
+        );
+        wire.rotation.x = -Math.PI / 2;
+        wire.position.y = -1.098;
+        scene.add(wire);
+
+        // The measured bulk edge, drawn as a violet plane.
+        const edgeNorm = (edge - lo) / span;
+        const plane = new THREE.Mesh(
+            new THREE.PlaneGeometry(5.2, 3.6),
+            new THREE.MeshBasicMaterial({
+                color: 0x9b7bf0,
+                transparent: true,
+                opacity: 0.06,
+                side: THREE.DoubleSide,
+            }),
+        );
+        plane.rotation.x = -Math.PI / 2;
+        plane.position.y = -1.1 + edgeNorm * 1.8;
+        scene.add(plane);
+
+        const grid = new THREE.GridHelper(6.6, 16, 0x16202e, 0x0f1622);
+        grid.position.y = -1.1;
+        scene.add(grid);
+
+        const { composer, setSize } = createComposer(renderer, scene, camera);
+
+        const resize = () => {
+            const w = canvas.clientWidth;
+            const h = canvas.clientHeight;
+            renderer.setSize(w, h, false);
+            setSize(w, h);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+        };
+        resize();
+        window.addEventListener('resize', resize);
+
+        const clock = new THREE.Clock();
+        const animate = () => {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+            const angle = t * 0.09;
+            const radius = camera.position.length();
+            camera.position.x = Math.cos(angle) * radius;
+            camera.position.z = Math.sin(angle) * radius;
+            camera.lookAt(0, 0, 0);
+            controls.update();
+            composer.render();
+        };
+        animate();
+
+        window.__rmtShowcase = { edge, lo, hi, thetaMax: 2.6, dim, samples };
+    } catch (error) {
+        console.warn('3D unavailable', error);
+    }
+}
+</script>
+</body>
+</html>

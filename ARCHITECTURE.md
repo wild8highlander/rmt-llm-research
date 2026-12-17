@@ -47,7 +47,7 @@ src/rmt_llm/
 ├── keating_snaith.py        # Finite-N corrections to γ₁, N_crit
 ├── ep_surfaces.py           # Exceptional point sensitivity
 ├── thermodynamics.py        # Free energy, Landauer cost, RG flow
-└── tests/                   # 70+ pytest cases, 7 cross-module checks
+└── tests/                   # 101 pytest cases, 7 cross-module checks
 ```
 
 **Design rule:** every public function returns either a `float`, a

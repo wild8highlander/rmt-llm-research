@@ -10,4 +10,4 @@ its spectral theory.
 - `entropy.py` — entropy/imaginary-part identities
 - `hallucination.py` — the formal hallucination-split theorem
 
-Everything here is verified numerically by [`../experiments/`](../experiments/README.md).
+Everything here is verified numerically by [`formal_proof/experiments/`](../../../../formal_proof/experiments/README.md).

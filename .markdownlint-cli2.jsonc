@@ -159,6 +159,8 @@
     "!laboratory/webapp/**",
     "!docs/site/**",
     "!node_modules/**",
+    "!lab/node_modules/**",
+    "!lab/dist/**",
     "!**/.git/**",
     "!**/.venv/**",
     "!**/.pytest_cache/**",

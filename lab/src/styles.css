@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07090d;
+  --color-ink: #e8eef6;
+  --color-muted: #93a0b5;
+  --color-panel: #10161e;
+  --color-panel-2: #161e29;
+  --color-line: #2a3646;
+  --color-cyan: #00d4ff;
+  --color-amber: #ffb020;
+  --color-violet: #b026ff;
+  --font-sans: "Instrument Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --radius-lab: 1.15rem;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-cyan) 35%, transparent);
+    color: var(--color-ink);
+  }
+}
+
+.lab-range {
+  appearance: none;
+  height: 2.75rem;
+  width: 100%;
+  background: transparent;
+}
+
+.lab-range:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.lab-range::-webkit-slider-runnable-track {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+
+.lab-range::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -0.45rem;
+  height: 1.15rem;
+  width: 1.15rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-bg);
+  background: var(--color-cyan);
+}
+
+.lab-range::-moz-range-track {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+
+.lab-range::-moz-range-thumb {
+  height: 1.15rem;
+  width: 1.15rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-bg);
+  background: var(--color-cyan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

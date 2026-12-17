@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive RMT Laboratory — rmt-llm-research</title>
+<meta name="description" content="Measure the Random Matrix Theory spectrum of real language-model activations directly in your browser: a pretrained transformer runs locally, its per-layer tensors are diagonalised, and the Marchenko-Pastur, BBP and Tracy-Widom diagnostics are computed live.">
+<link rel="stylesheet" href="assets/lab.css">
+<script type="importmap">
+{
+  "imports": {
+    "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2",
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="lab-header">
+  <canvas id="lab-hero" class="lab-hero" aria-hidden="true"></canvas>
+  <div class="lab-header-inner">
+    <div>
+      <p class="lab-eyebrow">rmt-llm-research · interactive laboratory</p>
+      <h1>Measure RMT on a real language model, in your browser</h1>
+      <p class="lab-lede">
+        A pretrained transformer is executed locally through ONNX Runtime Web. Its per-layer
+        key/value tensors are diagonalised in the browser, and the Marchenko-Pastur bulk, the BBP
+        transition and the Tracy-Widom fluctuation are computed from those eigenvalues with the
+        same formulas the Python laboratory uses — verified against NumPy to machine precision.
+      </p>
+    </div>
+    <div class="lab-header-badges">
+      <span class="lab-badge">WebGPU / WASM</span>
+      <span class="lab-badge">no server</span>
+      <span class="lab-badge">verified core</span>
+    </div>
+  </div>
+</header>
+
+<main class="lab-layout">
+
+  <aside class="lab-panel">
+    <section class="lab-block">
+      <h2>Model</h2>
+      <label class="lab-field">
+        <span>Repository</span>
+        <select id="model-select"></select>
+      </label>
+      <label class="lab-field">
+        <span>Quantisation</span>
+        <select id="dtype-select">
+          <option value="q4f16">q4f16 (fp16 weights, int4 blocks)</option>
+          <option value="fp16">fp16</option>
+          <option value="q4">q4</option>
+        </select>
+      </label>
+      <label class="lab-field">
+        <span>Execution provider</span>
+        <select id="device-select">
+          <option value="wasm">WASM (universally available)</option>
+          <option value="webgpu">WebGPU (fast, if supported)</option>
+        </select>
+      </label>
+      <p class="lab-note" id="model-note"></p>
+      <p class="lab-note mono" id="model-geometry"></p>
+    </section>
+
+    <section class="lab-block">
+      <h2>Prompt</h2>
+      <textarea id="prompt-input" rows="5" spellcheck="false">The capital of France is</textarea>
+      <p class="lab-hint">Repository scenarios — one click loads the prompt and the sampling parameters:</p>
+      <div class="lab-chips" id="preset-list"></div>
+    </section>
+
+    <section class="lab-block">
+      <h2>Sampling</h2>
+      <label class="lab-slider">
+        <span>temperature <b id="temperature-value"></b></span>
+        <input type="range" id="temperature" min="0.05" max="2" step="0.05" value="0.7">
+      </label>
+      <label class="lab-slider">
+        <span>top_p <b id="top-p-value"></b></span>
+        <input type="range" id="top-p" min="0.05" max="1" step="0.05" value="0.9">
+      </label>
+      <label class="lab-slider">
+        <span>top_k <b id="top-k-value"></b></span>
+        <input type="range" id="top-k" min="0" max="100" step="1" value="0">
+      </label>
+      <label class="lab-slider">
+        <span>generated tokens <b id="max-tokens-value"></b></span>
+        <input type="range" id="max-tokens" min="1" max="128" step="1" value="24">
+      </label>
+      <label class="lab-field">
+        <span>seed</span>
+        <input type="number" id="seed" value="42" min="0" max="100000">
+      </label>
+    </section>
+
+    <section class="lab-block">
+      <h2>Analysis</h2>
+      <label class="lab-field">
+        <span>measured tensor</span>
+        <select id="source-select">
+          <option value="key">key projections (K)</option>
+          <option value="value">value projections (V)</option>
+        </select>
+      </label>
+      <label class="lab-slider">
+        <span>token segments <b id="segments-value"></b></span>
+        <input type="range" id="segments" min="2" max="24" step="1" value="8">
+      </label>
+      <p class="lab-note">
+        Segments split the generated sequence into blocks; each block gets its own spectrum,
+        which produces the 3D surface.
+      </p>
+    </section>
+
+    <div class="lab-actions">
+      <button type="button" id="run-btn" class="lab-button primary">Measure</button>
+      <button type="button" id="stop-btn" class="lab-button">Stop</button>
+    </div>
+    <p id="status" class="lab-status lab-status-info"></p>
+    <div class="lab-progress" id="progress-wrap"><span id="progress-bar"></span></div>
+  </aside>
+
+  <section class="lab-main">
+
+    <nav class="lab-tabs">
+      <button type="button" class="lab-tab active" data-view="measurement">Measurement</button>
+      <button type="button" class="lab-tab" data-view="spectrum">Spectrum</button>
+      <button type="button" class="lab-tab" data-view="depth">Depth profile</button>
+      <button type="button" class="lab-tab" data-view="tw">Tracy-Widom</button>
+      <button type="button" class="lab-tab" data-view="scene">3D figures</button>
+      <button type="button" class="lab-tab" data-view="table">Layer table</button>
+    </nav>
+
+    <div class="lab-view active" id="view-measurement">
+      <div id="summary" class="lab-summary"></div>
+      <h3>Model output</h3>
+      <pre class="lab-sample" id="sample-text"></pre>
+      <p class="lab-note mono" id="sample-meta"></p>
+      <div class="lab-callout">
+        <strong>What is real here.</strong>
+        The model runs in your browser: weights come from the HuggingFace CDN, inference is
+        executed by ONNX Runtime, and the per-layer tensors are diagonalised locally. The
+        Marchenko-Pastur reference curve and the Tracy-Widom distribution are the analytic
+        models of the repository, drawn next to the measurement for comparison — they are
+        reference curves, not the measurement itself.
+      </div>
+    </div>
+
+    <div class="lab-view" id="view-spectrum">
+      <label class="lab-field inline">
+        <span>layer</span>
+        <select id="layer-select"></select>
+      </label>
+      <canvas id="spectrum-canvas" class="lab-canvas" width="720" height="320"></canvas>
+      <p class="lab-note">
+        Purple stems: measured eigenvalues of the layer covariance. Blue curve: Marchenko-Pastur
+        density for the measured q and sigma^2. Orange dashed lines: the bulk edges.
+      </p>
+    </div>
+
+    <div class="lab-view" id="view-depth">
+      <canvas id="depth-canvas" class="lab-canvas" width="720" height="320"></canvas>
+      <p class="lab-note">
+        lambda_max / lambda_MP+ per layer. A value above 1.05 (orange line) marks a layer whose
+        largest eigenvalue has separated from the random bulk — the BBP signature.
+      </p>
+    </div>
+
+    <div class="lab-view" id="view-tw">
+      <canvas id="tw-canvas" class="lab-canvas" width="720" height="320"></canvas>
+      <p class="lab-note">
+        The Tracy-Widom F2 distribution of the largest eigenvalue fluctuations, with the measured
+        fluctuation of the selected layer marked.
+      </p>
+    </div>
+
+    <div class="lab-view" id="view-scene">
+      <div class="lab-scene-toolbar">
+        <div class="lab-scene-modes">
+          <button type="button" class="lab-chip active" data-scene="spectral">lambda_max(layer, tokens)</button>
+          <button type="button" class="lab-chip" data-scene="density">spectral density</button>
+          <button type="button" class="lab-chip" data-scene="manifold">activation manifold</button>
+          <button type="button" class="lab-chip" data-scene="ncrit">N_crit surface (analytic)</button>
+        </div>
+        <div class="lab-scene-options">
+          <label class="lab-field inline">
+            <span>colour</span>
+            <select id="colormap-select">
+              <option value="aurora">aurora</option>
+              <option value="ember">ember</option>
+              <option value="ice">ice</option>
+              <option value="spectral">spectral</option>
+            </select>
+          </label>
+          <label class="lab-check">
+            <input type="checkbox" id="film-toggle" checked>
+            <span>film grade</span>
+          </label>
+          <label class="lab-check">
+            <input type="checkbox" id="wireframe-toggle">
+            <span>wireframe</span>
+          </label>
+        </div>
+      </div>
+      <div id="lab3d" class="lab3d"></div>
+      <p class="lab-note">
+        The first three figures are computed from the tensors of the running model. The N_crit
+        figure is the analytic Caputo model of the repository — T_crit proportional to
+        mu_eff^(-1/beta) — and is labelled as analytic.
+      </p>
+    </div>
+
+    <div class="lab-view" id="view-table">
+      <div class="lab-table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th>layer</th><th>lambda_max</th><th>lambda_MP+</th><th>q</th>
+              <th>outliers</th><th>TW s</th><th>F2(s)</th><th>KS to MP</th><th>entropy</th>
+            </tr>
+          </thead>
+          <tbody id="layers-body"></tbody>
+        </table>
+      </div>
+      <p class="lab-note">
+        Rows highlighted in green have a separated outlier (BBP signal). KS is the
+        Kolmogorov-Smirnov distance between the measured spectrum and the Marchenko-Pastur law:
+        zero would mean the layer is indistinguishable from a random matrix.
+      </p>
+    </div>
+
+  </section>
+</main>
+
+<footer class="lab-footer">
+  <p>
+    Part of <a href="https://github.com/wild8highlander/rmt-llm-research">rmt-llm-research</a>.
+    The RMT core of this page is verified against the Python laboratory — see the
+    <a href="verification.html">verification report</a>.
+  </p>
+</footer>
+
+<script type="module" src="assets/app.mjs"></script>
+</body>
+</html>

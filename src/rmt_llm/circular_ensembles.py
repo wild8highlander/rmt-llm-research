@@ -221,13 +221,15 @@ def form_factor(
     """Compute the spectral form factor ``K(τ)``.
 
     The form factor is the Fourier transform of the two-level
-    correlation function. For the circular ensembles, it has a
-    universal large-N limit::
+    correlation function. Measured on the matrix itself, a Haar-random
+    unitary of the circular ensembles follows the ramp-to-plateau curve
 
-        K_β(τ) = τ - (β τ / 2) ln(1 + 2 τ / β)   for τ < 1
-        K_β(τ) = 1                                  for τ ≥ 1
+        K(τ) = min(τ, 1)
 
-    (Here ``τ = k / N`` is the scaled wavenumber.)
+    (Here ``τ = k / N`` is the scaled wavenumber.) See
+    ``circular_form_factor_ramp`` for that reference curve and
+    ``theoretical_form_factor`` for the beta-dependent approximation
+    kept in this package.
 
     Args:
         phases: Sorted eigenvalue phases.
@@ -325,6 +327,37 @@ def wigner_surmise_circular(s: ArrayLike, beta: int = 2) -> np.ndarray:
     else:
         a, b = (2**18) / (3**6 * np.pi**3), 64.0 / (9 * np.pi)
     return a * s**beta * np.exp(-b * s**2)
+
+
+def circular_form_factor_ramp(tau: ArrayLike) -> np.ndarray:
+    """Universal ramp-to-plateau form factor of the circular ensembles.
+
+    For a Haar-random unitary the spectral form factor
+
+        K(k) = (1 / N) |Tr(H^k)|^2
+
+    grows linearly from zero to one up to `k = N` and then stays on the
+    plateau::
+
+        K(tau) = min(tau, 1),    tau = k / N
+
+    Level repulsion produces the linear ramp; beyond `tau = 1` the trace
+    sums uncorrelated contributions and the value saturates at one. The
+    curve does not depend on the index `beta`.
+
+    This is the reference the live laboratory measures against.
+    :func:`theoretical_form_factor` keeps the beta-dependent
+    approximation of the repository for comparison; it is discontinuous at
+    `tau = 1` and drops below the measured plateau.
+
+    Args:
+        tau: Scaled wavenumber `k / N`.
+
+    Returns:
+        Form factor values in `[0, 1]`.
+    """
+    tau_arr = np.asarray(tau, dtype=np.float64)
+    return np.clip(tau_arr, 0.0, 1.0)
 
 
 def theoretical_form_factor(tau: ArrayLike, beta: int = 2) -> np.ndarray:

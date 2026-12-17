@@ -35,7 +35,7 @@ For tutorials and walkthroughs, see [Tutorials](../tutorials/index.md).
 |------------------|----------|
 | Compute MP eigenvalue bounds | [`rmt_llm.marchenko_pastur.mp_bounds`](rmt-llm.md#rmt_llm.marchenko_pastur.mp_bounds) |
 | Sample a random matrix | [`rmt_llm.marchenko_pastur.sample_wishart`](rmt-llm.md#rmt_llm.marchenko_pastur) |
-| Detect a BBP spike | [`rmt_llm.bbp_transition.bbp_is_spiked`](rmt-llm.md#rmt_llm.bbp_transition) |
+| Detect a BBP spike | [`rmt_llm.bbp_transition.bbp_is_supercritical`](rmt-llm.md#rmt_llm.bbp_transition) |
 | Compute Tracy-Widom CDF | [`rmt_llm.tracy_widom.tracy_widom_cdf`](rmt-llm.md#rmt_llm.tracy_widom.tracy_widom_cdf) |
 | Compute N_crit | [`rmt_llm.constants.N_CRIT`](rmt-llm.md#rmt_llm.constants) |
 | Build a TinyGPT model | [`tiny_gpt.TinyGPT`](tinygpt.md#tiny_gpt.TinyGPT) |
@@ -47,7 +47,7 @@ For tutorials and walkthroughs, see [Tutorials](../tutorials/index.md).
 
 | Type | Examples |
 |------|----------|
-| Functions | `mp_bounds`, `bbp_is_spiked`, `tracy_widom_cdf` |
+| Functions | `mp_bounds`, `bbp_is_supercritical`, `tracy_widom_cdf` |
 | Classes | `TinyGPT`, `TinyGPTConfig`, `BPETokenizer`, `AdamState`, `TrainConfig` |
 | Constants | `N_CRIT`, `GAMMA_VALUE`, `MP_DEFAULT_Q` |
 | Dataclasses | `TinyGPTConfig`, `TinyLayer`, `TrainConfig` |

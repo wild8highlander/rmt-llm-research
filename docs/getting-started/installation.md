@@ -50,7 +50,7 @@ This installs:
 ### Verify
 
 ```bash
-pytest src/rmt_llm/tests/ -v        # 70+ tests should pass
+pytest src/rmt_llm/tests/ -v        # 101 tests should pass
 python -c "from rmt_llm.marchenko_pastur import mp_density; print(mp_density(1.0, 1.0))"
 ```
 

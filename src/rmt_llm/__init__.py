@@ -12,7 +12,7 @@ Three research threads:
 
 Author: Iskhak Hamzatovich Isaev
 ORCID:  0009-0003-7299-0701
-License: CC-BY-NC-SA-4.0
+License: Proprietary (see LICENSE at the repository root)
 """
 
 __author__ = "Iskhak Hamzatovich Isaev"
