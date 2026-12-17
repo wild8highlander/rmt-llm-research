@@ -23,10 +23,12 @@ repos:
     hooks:
       - id: trailing-whitespace
         name: Trim trailing whitespace
-        exclude: '\.md$|neural_lab/Gemma3-1B-IT/R - CDA — 8/data/.*'  # md: hard breaks; corpus: research data, byte-pinned
+        exclude: '\.md$|\.patch$|neural_lab/Gemma3-1B-IT/R - CDA — 8/data/.*'  # md: hard breaks; .patch: context lines; corpus: research data, byte-pinned
       - id: end-of-file-fixer
         name: Ensure newline at end of file
-        exclude: '\.npz$|\.parquet$|\.sqlite$|\.pdf$|\.docx$'
+        # The vendored BPE tokenizer is a 32 MB single-line JSON: rewriting it
+        # would produce a 64 MB diff for no functional gain.
+        exclude: '\.npz$|\.parquet$|\.sqlite$|\.pdf$|\.docx$|.*tokenizer\.json'
       - id: mixed-line-ending
         name: Normalize line endings to LF
         args: [--fix=lf]
@@ -245,6 +247,7 @@ repos:
           (?x)^(
             \.git/.*|
             .*\.lock|
+            .*package-lock\.json|
             .*\.csv|
             .*\.jsonl|
             .*\.npz|
@@ -256,6 +259,9 @@ repos:
             .*\.html|
             .*\.safetensors|
             .*\.gguf|
+            .*tokenizer\.json|
+            .*vocab\.json|
+            .*merges\.txt|
             .*\.z[0-9]+|
             .*\.zip\.[0-9]+|
             laboratory/results/.*|

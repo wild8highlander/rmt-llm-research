@@ -70,7 +70,19 @@
         "span",
         "video",
         "picture",
-        "source"
+        "source",
+        "canvas",
+        "figure",
+        "figcaption",
+        "script",
+        "section",
+        "article",
+        "header",
+        "footer",
+        "nav",
+        "main",
+        "small",
+        "mark"
       ]
     },
     "MD034": false,
@@ -175,6 +187,16 @@
       "config": {
         "MD001": false,
         "MD042": false
+      }
+    },
+    {
+      "filter": [
+        "docs/lab/index.md",
+        "docs/neural-lab/index.md"
+      ],
+      "combine": "merge",
+      "config": {
+        "MD025": false
       }
     },
     {

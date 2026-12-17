@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wild8highlander/rmt-llm-research/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen?logo=github&logoColor=white" alt="CI status"></a>
+  <a href="https://github.com/wild8highlander/rmt-llm-research/actions/workflows/ci.yml"><img src="https://github.com/wild8highlander/rmt-llm-research/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="https://github.com/wild8highlander/rmt-llm-research/actions/workflows/codeql.yml"><img src="https://img.shields.io/badge/CodeQL-advanced-8957e5?logo=github&logoColor=white" alt="CodeQL status"></a>
   <a href="https://securityscorecards.dev/viewer/?uri=github.com/wild8highlander/rmt-llm-research"><img src="https://api.securityscorecards.dev/projects/github.com/wild8highlander/rmt-llm-research/badge" alt="OpenSSF Scorecard"></a>
   <img src="https://img.shields.io/badge/License-Proprietary-lightgrey.svg" alt="License: Proprietary">
@@ -50,13 +50,13 @@
 ## ⚡ Live laboratory
 
 **The flagship of this repository now runs in your browser.** The
-[the RMT laboratory](https://wild8highlander.github.io/rmt-llm-research/lab/) is a
+[the RMT laboratory](https://wild8highlander.github.io/rmt-llm-research/lab/live/) is a
 static single-page application — no server, no API keys — that samples a real
 Wishart matrix, diagonalises it with the Jacobi method and plots the result
 against the closed-form Marchenko–Pastur density.
 
 <p align="center">
-  <a href="https://wild8highlander.github.io/rmt-llm-research/lab/">
+  <a href="https://wild8highlander.github.io/rmt-llm-research/lab/live/">
     <img src="assets/lab/lab-spectra.png" width="100%" loading="lazy" alt="The live laboratory: the Marchenko-Pastur shell in cyan with the BBP outlier in amber, the histogram against the violet MP curve, and the measurement ledger">
   </a>
 </p>
@@ -75,17 +75,17 @@ against the closed-form Marchenko–Pastur density.
 </p>
 
 <p align="center">
-  <a href="https://wild8highlander.github.io/rmt-llm-research/lab/?bch=free">
+  <a href="https://wild8highlander.github.io/rmt-llm-research/lab/live/?bch=free">
     <img src="assets/lab/lab-free.png" width="49%" loading="lazy" alt="The convolution bench: the violet density of MP ⊞ Poisson over the cyan Marchenko-Pastur law, the amber sphere marking the peak">
   </a>
-  <a href="https://wild8highlander.github.io/rmt-llm-research/lab/?bch=circular">
+  <a href="https://wild8highlander.github.io/rmt-llm-research/lab/live/?bch=circular">
     <img src="assets/lab/lab-cue.png" width="49%" loading="lazy" alt="The circle bench: the measured spectral form factor of Haar-random unitaries as an amber ramp rising towards the violet min(tau, 1) reference curve">
   </a>
 </p>
 
 | You want to… | Do this |
 |---|---|
-| See the mathematics run | [Open the laboratory](https://wild8highlander.github.io/rmt-llm-research/lab/) |
+| See the mathematics run | [Open the laboratory](https://wild8highlander.github.io/rmt-llm-research/lab/live/) |
 | Share one exact frame | Copy the link in the header — the URL carries every slider and the seed |
 | Reproduce it yourself | `cd lab && npm install && npm run dev` |
 | Read the theory first | [The idea in 60 seconds](#-the-idea-in-60-seconds) → [monograph M02](docs/monographs/M02_arxiv_preprint/) |
@@ -263,7 +263,7 @@ python main.py                         # choose menu item 15
 |------------|------|-------|
 | 🕐 **get the gist** | 15 min | [The idea in 60 seconds](#-the-idea-in-60-seconds) → [Headline results](#-headline-results) → monograph [`M02`](docs/monographs/M02_arxiv_preprint/) |
 | 🌆 **understand the science** | one evening | [The three research threads](#-the-three-research-threads) → [`src/rmt_llm/`](src/rmt_llm/README.md) + [`docs/monographs/`](docs/monographs/README.md) → [`M06`](docs/monographs/M06_complex_hallucinations/) |
-| 🧪 **play with it** | 5 min | [The live laboratory](https://wild8highlander.github.io/rmt-llm-research/lab/) — eight benches, real matrices |
+| 🧪 **play with it** | 5 min | [The live laboratory](https://wild8highlander.github.io/rmt-llm-research/lab/live/) — eight benches, real matrices |
 | 🚀 **go deep** | a weekend | Monographs [`M01`](docs/monographs/M01_spectral_analysis/) → [`M05`](docs/monographs/M05_llm_analysis_merged/) → [`M06`](docs/monographs/M06_complex_hallucinations/) → [notebooks](notebooks/) |
 | 🛠 **run the code** | 10 min | [Quick start](#-quick-start) → [`src/rmt_llm/README.md`](src/rmt_llm/README.md) → `make verify-repo` |
 | 🔬 **intervene on a model** | a weekend | [The RCDA intervention program](#-the-rcda-intervention-program-neural_lab) — formula trained into real weights |
@@ -409,7 +409,7 @@ experiments.
 | Java | [`laboratory/java/lab_en/`](laboratory/java/lab_en/) | JavaFX GUI + headless `RMTVerifier` (14 checks) |
 | Rust · Go · C++ · R | [`laboratory/`](laboratory/) | the same algorithms ported, each with its own test suite |
 | Web | [`laboratory/webapp/`](laboratory/webapp/) | real-time dashboard (Vite + React + Socket.io) |
-| **Live laboratory** | [`lab/`](lab/) | the static SPA published at [/rmt-llm-research/lab/](https://wild8highlander.github.io/rmt-llm-research/lab/) |
+| **Live laboratory** | [`lab/`](lab/) | the static SPA published at [/rmt-llm-research/lab/live/](https://wild8highlander.github.io/rmt-llm-research/lab/live/) |
 
 Six scenarios verify the research claims — models that already know the
 answer lie about their reasoning, hallucination cascades past N_crit,
@@ -473,7 +473,7 @@ https://wild8highlander.github.io/rmt-llm-research/
 
 Dark/light aurora palette, instant search (EN + RU), MathJax, Mermaid, a
 custom 404 page and a generated sitemap. The **live laboratory** is published
-from the same deployment at [`/lab/`](https://wild8highlander.github.io/rmt-llm-research/lab/).
+from the same deployment at [`/lab/`](https://wild8highlander.github.io/rmt-llm-research/lab/live/).
 
 ### Monographs — 12 renderings (M01–M06 × EN/RU)
 

@@ -9,4 +9,3 @@ baseline: `../model` · edited: `../edited_model_v2` · greedy, KV cache on · m
 | PPL on control texts | 3793.62 | 3662.44 |
 | Wilcoxon p (rep4 / distinct4 / collapse) | — | 0.4652 / 0.4652 / 0.1088 |
 | changed greedy generations (of 20 bad / 20 good) | — | 5 / 3 |
-

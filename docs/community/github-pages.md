@@ -71,7 +71,7 @@ mkdocs build --strict
   MathJax (`docs/javascripts/mathjax.js`) and Mermaid diagrams.
 - **Custom 404 page** (`docs/404.md`) with the aurora favicon.
 - **Open Graph / Twitter cards** on every page — favicon and the pinned
-  `og-image.png` ship via `docs/overrides/main.html`, so link previews on
+  `og-image.png` ship via `overrides/main.html`, so link previews on
   social platforms look right.
 - **sitemap.xml** is generated automatically (`site_url` is set in
   `mkdocs.yml`); submit it to any indexer.

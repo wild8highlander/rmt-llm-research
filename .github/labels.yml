@@ -67,6 +67,10 @@
   color: "e4e669"
   description: "Doesn't seem right — missing repro, not a bug, etc."
 
+- name: "janitor"
+  color: "0e8a16"
+  description: "Opened by the Repo Janitor self-healing workflow (links, paths, formatting)"
+
 - name: "java"
   color: "ed8b00"
   description: "Java-specific changes"
@@ -74,10 +78,6 @@
 - name: "javascript"
   color: "f1e05a"
   description: "JS / React / Node.js changes (webapp)"
-
-- name: "janitor"
-  color: "0e8a16"
-  description: "Opened by the Repo Janitor self-healing workflow (links, paths, formatting)"
 
 - name: "julia"
   color: "9558b2"

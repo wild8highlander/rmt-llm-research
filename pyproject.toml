@@ -108,24 +108,24 @@ notebooks = [
   "jupyter>=1.0",
   "matplotlib>=3.7"
 ]
+stages = [
+  "datasets",
+  "jsonschema",
+  "pyyaml",
+  "scipy",
+  "torch>=2.2",
+  "tqdm",
+  "transformers>=4.40"
+]
+stages-dev = [
+  "hypothesis>=6.0",
+  "pytest>=7.0"
+]
+stages-sae = ["sae-lens"]
 test = [
   "pytest-cov>=4.0",
   "pytest-xdist>=3.0",
   "pytest>=7.0"
-]
-stages = [
-  "torch>=2.2",
-  "transformers>=4.40",
-  "datasets",
-  "pyyaml",
-  "scipy",
-  "jsonschema",
-  "tqdm"
-]
-stages-sae = ["sae-lens"]
-stages-dev = [
-  "pytest>=7.0",
-  "hypothesis>=6.0"
 ]
 
 [project.scripts]
@@ -152,12 +152,6 @@ targets = ["src/rmt_llm"]
 
 [tool.coverage.html]
 directory = "htmlcov"
-
-[tool.coverage.paths]
-source = [
-  "*/site-packages/rmt_llm/",
-  "src/rmt_llm/"
-]
 
 [tool.coverage.report]
 exclude_lines = [
@@ -186,6 +180,9 @@ omit = [
   "*/tests/*"
 ]
 parallel = true
+# Paths are stored relative to the project root, so the report does not
+# depend on where the package happens to be installed.
+relative_files = true
 source = ["laboratory.python.lab_en", "rmt_llm"]
 
 [tool.coverage.xml]

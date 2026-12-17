@@ -26,8 +26,9 @@ Marchenko-Pastur bulk.</p>
 <div class="lab-cta-row">
 <a href="app.html" data-no-instant class="lab-cta lab-cta-primary">Open the laboratory</a>
 <a href="showcase.html" data-no-instant class="lab-cta">Cinematic showcase</a>
-<a href="methodology.md" class="lab-cta">What exactly is measured</a>
-<a href="../neural-lab/index.md" data-no-instant class="lab-cta">Neural laboratory</a>
+<a href="methodology/" class="lab-cta">What exactly is measured</a>
+<a href="live-bench/" class="lab-cta">Spectral bench</a>
+<a href="../neural-lab/" data-no-instant class="lab-cta">Neural laboratory</a>
 </div>
 
 <div class="lab-stat-row">

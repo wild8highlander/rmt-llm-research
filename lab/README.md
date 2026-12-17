@@ -1,7 +1,7 @@
 # 🧪 RMT Laboratory — the live bench
 
 The static single-page application behind
-**[the live laboratory](https://wild8highlander.github.io/rmt-llm-research/lab/)**.
+**[the live laboratory](https://wild8highlander.github.io/rmt-llm-research/lab/live/)**.
 
 It runs entirely in the browser: a real Wishart matrix is sampled, diagonalised
 with the Jacobi method and compared against the closed-form Marchenko-Pastur

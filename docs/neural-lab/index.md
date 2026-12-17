@@ -29,9 +29,9 @@ panel is a measured result: the ROC-AUCs of the H1 predictors, the
 heavy-tail exponents, and the phantom rate of the OCRia arms.</p>
 
 <div class="nl-cta-row">
-<a href="data-tables.md" class="nl-cta nl-cta-primary">Every number as a table</a>
-<a href="methodology.md" class="nl-cta">How each result is measured</a>
-<a href="../lab/index.md" class="nl-cta">The interactive laboratory</a>
+<a href="data-tables/" class="nl-cta nl-cta-primary">Every number as a table</a>
+<a href="methodology/" class="nl-cta">How each result is measured</a>
+<a href="../lab/" class="nl-cta">The interactive laboratory</a>
 </div>
 
 <div class="nl-stat-row">

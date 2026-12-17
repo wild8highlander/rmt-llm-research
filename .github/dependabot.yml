@@ -61,6 +61,22 @@ updates:
     labels: ["dependencies", "julia"]
     reviewers: ["wild8highlander"]
 
+  # ─── Node.js (interactive laboratory SPA) ───────────────────────────────
+  # The SPA ships with a lockfile, so Dependabot can resolve and patch it.
+  - package-ecosystem: "npm"
+    directory: "/lab"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Moscow"
+    open-pull-requests-limit: 5
+    labels: ["dependencies", "javascript"]
+    commit-message:
+      prefix: "deps(lab)"
+      include: "scope"
+    reviewers: ["wild8highlander"]
+
   # ─── Node.js (laboratory/webapp) ─────────────────────────────────────────
   - package-ecosystem: "npm"
     directory: "/laboratory/webapp"

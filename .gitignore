@@ -3,3 +3,25 @@
 # --- RMT laboratory (static SPA) ---
 lab/node_modules/
 lab/dist/
+
+# --- Node ---
+node_modules/
+
+# --- Python build and test artefacts ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.coverage
+.coverage.*
+coverage.xml
+pytest.xml
+htmlcov/
+.benchmarks/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# --- Documentation build output (mkdocs site_dir) ---
+/site-build/

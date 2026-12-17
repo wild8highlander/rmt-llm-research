@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'overrides/**'
+      - 'lab/**'
       - 'mkdocs.yml'
       - 'src/rmt_llm/**'
       - '.github/workflows/deploy-docs.yml'
@@ -52,7 +54,9 @@ jobs:
         run: mkdocs build --strict --site-dir site-build
 
       # The RMT laboratory is a static SPA that ships next to the docs.
-      # It is built from lab/ and published at <site>/lab/.
+      # It is built from lab/ and published at <site>/lab/live/ — the
+      # laboratory landing page itself lives at <site>/lab/ and must not
+      # be overwritten by the bundle.
       - name: Setup Node for the live laboratory
         uses: actions/setup-node@v6
         with:
@@ -68,9 +72,9 @@ jobs:
 
       - name: Publish the live laboratory into the Pages site
         run: |
-          mkdir -p site-build/lab
-          cp -R lab/dist/. site-build/lab/
-          test -f site-build/lab/index.html
+          mkdir -p site-build/lab/live
+          cp -R lab/dist/. site-build/lab/live/
+          test -f site-build/lab/live/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

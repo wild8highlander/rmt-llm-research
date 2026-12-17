@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{# ─── Extra head: brand fonts, favicon and social cards ─────────────────
+    The site and the laboratory share one typeface: Instrument Sans for the
+    text, Instrument Serif for the display, JetBrains Mono for the code.
+    The 512x512 aurora favicon and the pinned og-image keep the identity on
+    social platforms.
+    #}
+{% block extrahead %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="icon" type="image/png" href="{{ 'assets/favicon.png' | url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ (page.meta or {}).title | default(config.site_name, true) }}">
+  <meta property="og:description" content="{{ config.site_description | striptags }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ config.site_url }}assets/og-image.png">
+{% endblock %}

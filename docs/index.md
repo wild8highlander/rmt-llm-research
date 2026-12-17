@@ -1,28 +1,108 @@
-# RMT-LLM Research
+<section class="home-hero" markdown>
 
-> **Spectral analysis of LLM activations through the lens of Random Matrix Theory**
-> — detecting hallucinations, cognitive mode transitions, and the mathematical
-> inevitability of autoregressive collapse.
+<p class="home-eyebrow">RMT · LLM · spectral statistics of language models</p>
 
-Welcome to the documentation for `rmt-llm-research`, a comprehensive research
-program applying Random Matrix Theory (RMT) to the analysis of large language
-models (LLMs). This project combines rigorous mathematics, reproducible
-numerical experiments, and a pure-NumPy synthetic transformer (`TinyGPT`)
-designed for pedagogical transparency.
+# The mathematics of a language model, <em>running in your browser</em>
 
----
+Ten independent derivations of the same critical token count — from the
+Marchenko-Pastur law and the BBP transition to the non-Hermitian skin
+effect, Caputo fractional dynamics and the Keating-Snaith corrections —
+plus a laboratory that measures the same quantities on real models.
+
+<div class="home-cta-row" markdown>
+<a href="lab/" class="home-cta home-cta-primary">Open the laboratory</a>
+<a href="neural-lab/" class="home-cta">Neural laboratory</a>
+<a href="getting-started/installation/" class="home-cta">Install the package</a>
+</div>
+
+<div class="home-stat-row" markdown>
+<div><b>487</b><span>verification tests</span></div>
+<div><b>8</b><span>implementation languages</span></div>
+<div><b>12</b><span>monographs</span></div>
+<div><b>0</b><span>simulated spectra</span></div>
+</div>
+
+</section>
+
+<figure class="home-shot" markdown>
+<img src="assets/lab/lab-spectra.png" alt="The laboratory: the Marchenko-Pastur shell in cyan with the BBP outlier in amber, the histogram against the violet MP curve and the measurement ledger">
+<figcaption>Live laboratory — a Wishart matrix diagonalised with the Jacobi method in your browser, against the closed-form Marchenko-Pastur density.</figcaption>
+</figure>
 
 ## What's in this project?
 
-| Layer | What it is | Where |
-|-------|------------|-------|
-| **Theoretical core** | Pure-Python implementations of every RMT formula (Marchenko-Pastur, BBP, Tracy-Widom, NHSE, Caputo, Keating-Snaith, EP-surfaces, thermodynamics) | [`src/rmt_llm/`](https://github.com/wild8highlander/rmt-llm-research/tree/main/src/rmt_llm) |
-| **TinyGPT** | 2.5M-param pure-NumPy transformer with hand-written backprop + BPE tokenizer + Adam optimizer | [`laboratory/python/lab_en/`](https://github.com/wild8highlander/rmt-llm-research/tree/main/laboratory/python/lab_en) |
-| **8-language laboratory** | Same interactive menu implemented in Python, Julia, Java, Rust, Go, C++, R, and a React web app — all emitting one shared JSON schema | [`laboratory/`](https://github.com/wild8highlander/rmt-llm-research/tree/main/laboratory) |
-| **Visualization suites** | 3 full 3D visualization tools (Python CLI, Julia REPL, Java JavaFX) producing 8 identical visualizations each | [`python/`](https://github.com/wild8highlander/rmt-llm-research/tree/main/python), [`julia/RMTLLMViz/`](https://github.com/wild8highlander/rmt-llm-research/tree/main/julia/RMTLLMViz), [`java/rmt-llm-viz/`](https://github.com/wild8highlander/rmt-llm-research/tree/main/java/rmt-llm-viz) |
-| **Documents** | 6 English + 6 Russian monographs (DOCX) + 1 PDF preprint | [`docs/`](https://github.com/wild8highlander/rmt-llm-research/tree/main/docs), [`papers/`](https://github.com/wild8highlander/rmt-llm-research/tree/main/papers) |
+<div class="home-cards" markdown>
 
----
+<div class="home-card" markdown>
+
+### Interactive laboratory
+
+A pretrained transformer is executed locally through ONNX Runtime Web; its
+per-layer tensors are diagonalised in the browser and compared against the
+Marchenko-Pastur bulk, the BBP transition and Tracy-Widom.
+
+[Enter the laboratory ->](lab/index.md)
+
+</div>
+
+<div class="home-card" markdown>
+
+### Theoretical core
+
+Pure-Python implementations of every RMT formula — Marchenko-Pastur, BBP,
+Tracy-Widom, NHSE, Caputo, Keating-Snaith, exceptional-point surfaces and
+thermodynamics.
+
+[src/rmt_llm/](https://github.com/wild8highlander/rmt-llm-research/tree/main/src/rmt_llm) ->
+
+</div>
+
+<div class="home-card" markdown>
+
+### Neural laboratory
+
+A pre-registered pipeline that predicts, measures, validates and — when the
+evidence demands it — falsifies its own hypotheses about the spectra of
+trained models.
+
+[Published results ->](neural-lab/index.md)
+
+</div>
+
+<div class="home-card" markdown>
+
+### TinyGPT
+
+A 2.5M-parameter pure-NumPy transformer with hand-written backpropagation,
+a BPE tokenizer and an Adam optimizer.
+
+[laboratory/python/lab_en/](https://github.com/wild8highlander/rmt-llm-research/tree/main/laboratory/python/lab_en) ->
+
+</div>
+
+<div class="home-card" markdown>
+
+### 8-language laboratory
+
+The same interactive menu implemented in Python, Julia, Java, Rust, Go, C++,
+R and React — every port emitting one shared JSON schema.
+
+[laboratory/](https://github.com/wild8highlander/rmt-llm-research/tree/main/laboratory) ->
+
+</div>
+
+<div class="home-card" markdown>
+
+### Documents
+
+Six English and six Russian monographs, one arXiv preprint and the API
+reference generated from the source itself.
+
+[docs/](https://github.com/wild8highlander/rmt-llm-research/tree/main/docs) · [papers/](https://github.com/wild8highlander/rmt-llm-research/tree/main/papers) ->
+
+</div>
+
+</div>
 
 ## Quick start
 
@@ -35,7 +115,7 @@ cd rmt-llm-research
 pip install -e ".[dev]"
 
 # 3. Run tests
-pytest -v                              # 456 tests across Python (482 with the [bench] extra)
+pytest -v                              # 461 tests across Python (487 with the [bench] extra)
 make test-all                          # all 8 languages (slow)
 
 # 4. Train TinyGPT (30 epochs, ~17 min on CPU)
@@ -46,7 +126,7 @@ python main.py                         # then choose menu item 14
 python main.py                         # then choose menu item 15
 ```
 
-See [Getting Started → Installation](getting-started/installation.md) for
+See [Getting Started -> Installation](getting-started/installation.md) for
 detailed instructions including Julia, Java, and Docker.
 
 ---
@@ -70,8 +150,10 @@ irreversible (Landauer principle applied to the spectral entropy $S_{\text{spec}
 
 | If you want to… | Read this |
 |------------------|-----------|
-| Understand the math | [`docs/en/RMT_LLM_Arxiv_Preprint.docx`](https://github.com/wild8highlander/rmt-llm-research/raw/main/docs/en/RMT_LLM_Arxiv_Preprint.docx) |
-| Run the verification tests | [Getting Started → Quick Start](getting-started/quick-start.md) |
+| Measure a real model in the browser | [Interactive laboratory](lab/index.md) |
+| See the measured results of the neural laboratory | [Neural laboratory](neural-lab/index.md) |
+| Understand the math | [The preprint](https://github.com/wild8highlander/rmt-llm-research/raw/main/docs/en/RMT_LLM_Arxiv_Preprint.docx) |
+| Run the verification tests | [Getting Started -> Quick Start](getting-started/quick-start.md) |
 | Train TinyGPT from scratch | [Tutorial: Training TinyGPT](tutorials/02-training-tinygpt.md) |
 | Read the API | [API Reference](api/index.md) |
 | Understand the architecture | [Architecture Overview](architecture/index.md) |

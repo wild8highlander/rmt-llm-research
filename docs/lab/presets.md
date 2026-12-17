@@ -47,9 +47,9 @@ HuggingFace `config.json` of each repository.
 
 ## 3. What is *not* a preset
 
--   The Marchenko-Pastur and Tracy-Widom curves are analytic reference models, drawn next
-    to the measurement. They are never presented as data.
--   The N_crit figure in the 3D view is the analytic Caputo model,
-    \(\langle T_{\text{crit}}\rangle \propto \mu_{\text{eff}}^{-1/\beta}\), and is
+- The Marchenko-Pastur and Tracy-Widom curves are analytic reference models, drawn next
+  to the measurement. They are never presented as data.
+- The N_crit figure in the 3D view is the analytic Caputo model,
+  \(\langle T_{\text{crit}}\rangle \propto \mu_{\text{eff}}^{-1/\beta}\), and is
     labelled as analytic in the interface.
--   No synthetic spectrum is generated for display anywhere in the laboratory.
+- No synthetic spectrum is generated for display anywhere in the laboratory.

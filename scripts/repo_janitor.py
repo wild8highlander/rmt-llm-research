@@ -140,8 +140,11 @@ class _PermissiveLoader(yaml.SafeLoader):
     """SafeLoader that tolerates mkdocs `!!python/name:` tags (values become None)."""
 
 
-def _unknown_tag(loader: yaml.Loader, suffix: str, node: yaml.Node) -> None:  # noqa: ARG001
-    return None
+def _unknown_tag(loader: yaml.Loader, suffix: str, node: yaml.Node) -> None:
+    # The signature is fixed by the YAML API: the tag is ignored and the
+    # value becomes None.
+    del loader, suffix, node
+    return
 
 
 _PermissiveLoader.add_multi_constructor("tag:yaml.org,2002:python", _unknown_tag)

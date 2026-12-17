@@ -75,7 +75,7 @@ The diagnostics then follow the Python probe:
 | Signal detection | \(\lambda_{\max} > 1.05\,\lambda_+\) |
 | Effective spike | \(\theta = \lambda_{\max}/\sigma^2 - 1\), critical at \(\sqrt{q}\) |
 | Tracy-Widom scale | \(\sigma^2 q^{2/3} T^{-2/3}\), fluctuation \((\lambda_{\max}-\lambda_+)/\text{scale}\) |
-| KS distance | \(\max_\lambda |F_{\text{measured}}(\lambda) - F_{\text{MP}}(\lambda)|\) |
+| KS distance | \(\max_\lambda \lvert F_{\text{measured}}(\lambda) - F_{\text{MP}}(\lambda)\rvert\) |
 | Spectral entropy | Shannon entropy of the normalised eigenvalue distribution (the \(S_{\text{spec}}\) of \(F = U - T S_{\text{spec}}\)) |
 | Participation ratio | \((\sum\lambda)^2 / \sum\lambda^2\) — effective dimension |
 

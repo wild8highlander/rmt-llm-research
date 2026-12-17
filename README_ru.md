@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wild8highlander/rmt-llm-research/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen?logo=github&logoColor=white" alt="Статус CI"></a>
+  <a href="https://github.com/wild8highlander/rmt-llm-research/actions/workflows/ci.yml"><img src="https://github.com/wild8highlander/rmt-llm-research/actions/workflows/ci.yml/badge.svg" alt="Статус CI"></a>
   <a href="https://github.com/wild8highlander/rmt-llm-research/actions/workflows/codeql.yml"><img src="https://img.shields.io/badge/CodeQL-advanced-8957e5?logo=github&logoColor=white" alt="Статус CodeQL"></a>
   <a href="https://securityscorecards.dev/viewer/?uri=github.com/wild8highlander/rmt-llm-research"><img src="https://api.securityscorecards.dev/projects/github.com/wild8highlander/rmt-llm-research/badge" alt="OpenSSF Scorecard"></a>
   <img src="https://img.shields.io/badge/License-Proprietary-lightgrey.svg" alt="Лицензия: Proprietary">
@@ -44,13 +44,13 @@
 ## ⚡ Живая лаборатория
 
 **Флагман репозитория теперь работает прямо в браузере.**
-[Лаборатория RMT](https://wild8highlander.github.io/rmt-llm-research/lab/) —
+[Лаборатория RMT](https://wild8highlander.github.io/rmt-llm-research/lab/live/) —
 это статическое одностраничное приложение без сервера и без API-ключей:
 оно сэмплирует настоящую матрицу Вишарта, диагонализует её методом Якоби и
 строит спектр поверх замкнутой плотности Марченко–Пастура.
 
 <p align="center">
-  <a href="https://wild8highlander.github.io/rmt-llm-research/lab/">
+  <a href="https://wild8highlander.github.io/rmt-llm-research/lab/live/">
     <img src="assets/lab/lab-spectra.png" width="100%" loading="lazy" alt="Живая лаборатория: циановая оболочка Марченко–Пастура с янтарным выбросом BBP, гистограмма против фиолетовой кривой МП и журнал измерений">
   </a>
 </p>
@@ -69,17 +69,17 @@
 </p>
 
 <p align="center">
-  <a href="https://wild8highlander.github.io/rmt-llm-research/lab/?bch=free">
+  <a href="https://wild8highlander.github.io/rmt-llm-research/lab/live/?bch=free">
     <img src="assets/lab/lab-free.png" width="49%" loading="lazy" alt="Стенд свёртки: фиолетовая плотность свёртки МП ⊞ Пуассона поверх циановой кривой Марченко–Пастура, янтарная сфера отмечает пик">
   </a>
-  <a href="https://wild8highlander.github.io/rmt-llm-research/lab/?bch=circular">
+  <a href="https://wild8highlander.github.io/rmt-llm-research/lab/live/?bch=circular">
     <img src="assets/lab/lab-cue.png" width="49%" loading="lazy" alt="Стенд круга: измеренный форма-фактор унитарных матриц Хэра — янтарный рамп к фиолетовой опорной кривой min(τ, 1)">
   </a>
 </p>
 
 | Хочу… | Сделать |
 |---|---|
-| Увидеть математику в движении | [Открыть лабораторию](https://wild8highlander.github.io/rmt-llm-research/lab/) |
+| Увидеть математику в движении | [Открыть лабораторию](https://wild8highlander.github.io/rmt-llm-research/lab/live/) |
 | Отправить ровно этот кадр | Скопировать ссылку в шапке — в URL живут все ручки и семя |
 | Повторить у себя | `cd lab && npm install && npm run dev` |
 | Сначала прочитать теорию | [Идея за 60 секунд](#-идея-за-60-секунд) → [монография M02](docs/monographs/M02_arxiv_preprint/) |
@@ -181,7 +181,7 @@ pytest -v                              # 461 тест, ~35 с (487 с extras [be
 |---|---|---|
 | 🕐 **понять суть** | 15 мин | [Идея за 60 секунд](#-идея-за-60-секунд) → [Ключевые результаты](#-ключевые-результаты) → монография [`M02`](docs/monographs/M02_arxiv_preprint/) |
 | 🌆 **понять науку** | вечер | [Три направления](#-три-исследовательских-направления) → [`src/rmt_llm/`](src/rmt_llm/README.md) → [`M06`](docs/monographs/M06_complex_hallucinations/) |
-| 🧪 **поиграть** | 5 мин | [Живая лаборатория](https://wild8highlander.github.io/rmt-llm-research/lab/) |
+| 🧪 **поиграть** | 5 мин | [Живая лаборатория](https://wild8highlander.github.io/rmt-llm-research/lab/live/) |
 | 🛠 **запустить код** | 10 мин | [Быстрый старт](#-быстрый-старт) → `make verify-repo` |
 | 🔬 **вмешаться в модель** | выходные | [Программа RCDA](#-программа-rcda-neural_lab) — формула, вшитая в веса |
 
@@ -247,7 +247,7 @@ make verify-repo                      # шлюз доказательств: MAN
 Сайт MkDocs Material собирается из [`docs/`](docs/) в строгом режиме и
 деплоится автоматически: **https://wild8highlander.github.io/rmt-llm-research/**
 Живая лаборатория публикуется тем же деплоем по адресу
-[`/lab/`](https://wild8highlander.github.io/rmt-llm-research/lab/).
+[`/lab/`](https://wild8highlander.github.io/rmt-llm-research/lab/live/).
 
 Монографии — 12 версий (M01–M06 × EN/RU): [`M01`](docs/monographs/M01_spectral_analysis/) ·
 [`M02`](docs/monographs/M02_arxiv_preprint/) · [`M03`](docs/monographs/M03_blackgold_v1/) ·

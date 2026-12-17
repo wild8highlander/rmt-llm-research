@@ -33,7 +33,7 @@ exclude_docs: |
 # ─── Theme ───────────────────────────────────────────────────────────────────
 theme:
   name: material
-  custom_dir: docs/overrides
+  custom_dir: overrides
   language: en
   features:
     - navigation.instant
@@ -57,22 +57,24 @@ theme:
     - content.tooltips
     - toc.follow
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: indigo
-      accent: deep purple
-      toggle:
-        icon: material/weather-night
-        name: Switch to dark mode
-    - media: "(prefers-color-scheme: dark)"
+    # The laboratory, the showcase and the brand banner are all dark, so the
+    # documentation follows: dark is the default, light is one click away.
+    - media: "all"
       scheme: slate
-      primary: indigo
-      accent: deep purple
+      primary: cyan
+      accent: amber
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: cyan
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
   font:
-    text: Inter
+    text: Instrument Sans
     code: JetBrains Mono
   icon:
     logo: material/atom-variant
@@ -180,9 +182,8 @@ extra_css:
 
 # ─── Extra: version, social, analytics ───────────────────────────────────────
 extra:
-  version:
-    provider: mike
-    default: latest
+  # NOTE: no version provider — the site has a single version and the mike
+  # provider made the theme fetch a missing versions.json on every page.
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/wild8highlander/rmt-llm-research
@@ -197,7 +198,16 @@ extra:
 # ─── Navigation ──────────────────────────────────────────────────────────────
 nav:
   - Home: index.md
-  - Live Laboratory: lab.md
+  - Interactive Laboratory:
+      - Overview: lab/index.md
+      - Spectral bench: lab/live-bench.md
+      - What is measured: lab/methodology.md
+      - Presets: lab/presets.md
+      - Verification: lab/verification.md
+  - Neural Laboratory:
+      - Overview: neural-lab/index.md
+      - Data tables: neural-lab/data-tables.md
+      - Methodology: neural-lab/methodology.md
   - Getting Started:
       - Installation: getting-started/installation.md
       - Quick Start: getting-started/quick-start.md
