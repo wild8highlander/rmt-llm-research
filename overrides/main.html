@@ -11,6 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="icon" type="image/png" href="{{ 'assets/favicon.png' | url }}">
+  {# The hero canvases are mounted from here: a module in the head survives
+     the instant navigation, an inline module in the content does not. #}
+  <script type="module" src="{{ 'javascripts/landing.mjs' | url }}"></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ config.site_name }}">
   <meta property="og:title" content="{{ (page.meta or {}).title | default(config.site_name, true) }}">

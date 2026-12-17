@@ -293,6 +293,12 @@
 </style>
 </head>
 <body>
+<p id="lab-runtime-error" hidden
+   style="margin:16px auto;max-width:52rem;padding:12px 16px;border:1px solid #ffb020;border-radius:10px;background:rgba(255,176,32,0.08);color:#ffb020;font:500 14px/1.5 'JetBrains Mono',ui-monospace,monospace">
+  The 3D runtime could not be loaded: the page fetches three.js from the
+  network, and that host is unreachable from here. Everything else on the
+  site works offline.
+</p>
 
 <header class="hero">
   <canvas id="hero-canvas"></canvas>
@@ -415,6 +421,25 @@
     </p>
   </div>
 </footer>
+
+<script>
+  // A module that cannot be fetched leaves the page without its runtime;
+  // say so instead of showing an empty viewport.
+  window.addEventListener(
+    "error",
+    (event) => {
+      const notice = document.getElementById("lab-runtime-error");
+      if (notice && event.target && event.target.tagName === "SCRIPT") {
+        notice.hidden = false;
+      }
+    },
+    true
+  );
+  window.addEventListener("unhandledrejection", () => {
+    const notice = document.getElementById("lab-runtime-error");
+    if (notice) notice.hidden = false;
+  });
+</script>
 
 <script type="module">
 import * as THREE from 'three';

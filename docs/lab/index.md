@@ -183,9 +183,6 @@ deviation 6.2e-14** — see the [verification report](verification.md).
 - Each point of the figures is a spectrum of one prompt; averaging over a
   corpus is what the offline laboratory does.
 
-<script type="module">
-import { mountHero } from './assets/hero.mjs';
-
-const canvas = document.getElementById('lab-landing-hero');
-if (canvas) mountHero(canvas);
-</script>
+<!-- The hero canvas is mounted by javascripts/landing.mjs: an inline module
+     in the content breaks when the page is reached through the instant
+     navigation. -->

@@ -288,10 +288,6 @@ repository cannot be published. The full tables are on the
 
 </div>
 
-<script type="module">
-import { mountNeuralLab } from './assets/neural-lab.mjs';
-
-mountNeuralLab().catch((error) => {
-    console.error('neural-lab: rendering failed', error);
-});
-</script>
+<!-- The hero reel is mounted by javascripts/landing.mjs: an inline module in
+     the content breaks when the page is reached through the instant
+     navigation. -->
